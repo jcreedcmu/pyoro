@@ -1,5 +1,12 @@
 import * as React from 'react';
-import { RenameLevelProps } from '../core/rename-level';
+import { Dispatch } from '../action';
+import { RenameLevelData } from '../core/rename-level';
+
+export type RenameLevelProps = {
+  levels: string[],
+  dispatch: Dispatch,
+  data: RenameLevelData,
+};
 
 export function RenameLevel(props: RenameLevelProps): JSX.Element {
   const [src, setSrc] = React.useState(props.data.src);

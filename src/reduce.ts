@@ -1,6 +1,5 @@
 import { produce } from 'immer';
 import { Action } from './action';
-import { Animation } from './animation';
 import { editTiles } from './constants';
 import { clampCamera } from './camera';
 import { cropLevel, getMouseCache, renameLevel, setCurrentLevel, setMouseCache } from './game-state-access';
@@ -17,16 +16,8 @@ import { mkLevel } from './level';
 import { mod } from './util';
 import { getInitOverlay } from './game-state';
 import { tileOfGameState } from './board';
-
-export type Command =
-  | 'prevEditTile'
-  | 'nextEditTile'
-  | 'saveOverlay'
-  | 'rotateEditTile'
-  | 'debug'
-  | 'edit'
-  | 'eyedropper'
-  ;
+import { Animation } from './animation-types';
+import { Command } from './key-bindable';
 
 
 /**

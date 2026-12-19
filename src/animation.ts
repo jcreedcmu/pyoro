@@ -1,70 +1,17 @@
 import { produce } from 'immer';
 import { NUM_TILES, TILE_SIZE } from './constants';
-import { EntityState, MobileId } from './entity';
 import { deleteMobile, resetRoom, setCurrentLevel, setMobileById, setWorldFromView, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
 import { emptyTile, putDynamicTile, putTileInDynamicLayer, tileEq } from './layer';
 import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from './camera';
-import { Point, vlerp, vplus, vscale, vsub } from './lib/point';
+import { vlerp, vplus, vscale, vsub } from './lib/point';
 import { compose, translate } from './lib/se2';
 import { computeCombo } from './model';
 import { itemTimeLimit } from './model-utils';
-import { PhysicsEntityState } from './physics';
 import { IfaceState, MainState } from './state';
 import { GameState, getCurrentLevel, getCurrentLevelData, getOverlay } from './game-state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
-import { Bus, Facing, Item, PlayerSprite } from './types';
 import { dynamicTileOfGameState, tileOfGameState } from './board';
-
-/**
- * An `Animation` is the type of all changes to the game state that
- * result from player actions, together with enough information that
- * we can render them as animations.
- */
-export type Animation =
-  {
-    t: 'PlayerAnimation',
-    pos: Point,
-    animState: PlayerSprite,
-    impetus: Point,
-    flipState: Facing,
-    dead: boolean
-  }
-  | { t: 'ViewPortAnimation', dpos_in_world: Point }
-  | { t: 'MeltAnimation', pos: Point }
-  | { t: 'SavePointChangeAnimation', pos: Point }
-  | { t: 'ItemGetAnimation', pos: Point, item: Item }
-  | { t: 'ResetAnimation' }
-  | { t: 'RecenterAnimation' }
-  | { t: 'SpendCoinAnimation', pos: Point }
-  | { t: 'ButtonToggleAnimation', pos: Point }
-  | { t: 'BusButtonToggleAnimation', bus: Bus }
-  | { t: 'ChangeLevelAnimation', oldLevel: string, newLevel: string, newPosition: Point }
-  | {
-    t: 'EntityAnimation',
-    id: MobileId,
-    oldEntity: EntityState,
-    newEntity: PhysicsEntityState,
-  }
-  | {
-    t: 'EntityDeathAnimation',
-    id: MobileId,
-    oldEntity: EntityState,
-  }
-  | { t: 'EarlyGenericMoveAnimation' } // this runs on every move
-  | { t: 'LateGenericMoveAnimation' } // this runs on every move
-  ;
-
-/**
- * An `Animator` is a list of animations (which are meant to run concurrently)
- * together with the duration that the whole group takes.
- * **WEIRD**: Why store this duration as a separate value? Isn't it just
- * the max of the individual animation's durations?
- */
-export type Animator = {
-  dur: number, // duration in frames
-
-  anims: Animation[],
-}
+import { Animation } from './animation-types';
 
 /** A convenience type for two perspectives on time during an animation. */
 export type Time = {

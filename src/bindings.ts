@@ -1,9 +1,8 @@
-import { Action, KeyBindableAction } from './action';
+import { Action } from './action';
 import { Dict } from "./lib/types";
-import { Command } from "./reduce";
-import { KeyBindableTool, KeyBindableToolState } from './state';
 import { Move } from "./types";
 import { mapValues } from "./util";
+import { KeyBindableAction, Command, KeyBindableToolState, ExternalKeyBind } from './key-bindable';
 
 export const moveBindings: Dict<Move> = {
   'KP7': 'up-left',
@@ -47,13 +46,6 @@ export const initBindings: Dict<KeyBindableAction> = {
   ...mapValues(commandBindings, command => ({ t: 'doCommand', command })),
   ...mapValues(moveBindings, move => ({ t: 'doMove', move })),
 }
-
-// This refines `string`.
-export type ExternalKeyBind =
-  | Command
-  | Move
-  | KeyBindableTool
-  ;
 
 export function actionOfExternalKeyBind(b: ExternalKeyBind): KeyBindableAction {
   switch (b) {

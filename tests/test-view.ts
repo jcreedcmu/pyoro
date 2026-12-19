@@ -1,7 +1,8 @@
 import { NUM_TILES, SCALE, TILE_SIZE } from '../src/constants';
 import { Point } from '../src/lib/point';
 import { Rect } from '../src/lib/types';
-import { canvasPointOfClientPoint, fieldRectInCss, resizeView, ViewData } from '../src/view';
+import { canvasPointOfClientPoint, fieldRectInCss, resizeView } from '../src/view';
+import { ViewData } from '../src/view-data';
 
 const FIELD_UNITS = {
   x: NUM_TILES.x * TILE_SIZE * SCALE,

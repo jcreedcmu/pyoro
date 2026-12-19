@@ -5,14 +5,7 @@ import { logger } from './debug';
 import { getAllLevels } from './model';
 import { getSoundService, setMusicVolume, setSfxVolume, startAudio } from './sound';
 import { MainState, State } from './state';
-
-export type Effect =
-  | { t: 'scheduleFrame' }
-  | { t: 'saveOverlay' }
-  | { t: 'startSound' }
-  | { t: 'realizeSoundSettings', musicVolume: number, sfxVolume: number }
-  | { t: 'soundEffect', sound: SoundEffect };
-;
+import { Effect, SoundEffect } from './effect-types';
 
 export function doEffect(state: State, dispatch: Dispatch, effect: Effect) {
   switch (state.t) {
@@ -52,12 +45,6 @@ export function doEffect(state: State, dispatch: Dispatch, effect: Effect) {
     }
   }
 }
-
-export type SoundEffect =
-  | { t: 'click' }
-  | { t: 'beep' }
-  | { t: 'setGain', gain: number }
-  ;
 
 export function doSoundEffect(se: SoundEffect): void {
   switch (se.t) {

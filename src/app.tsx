@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Action } from './action';
-import { doEffect, Effect } from './effect';
+import { doEffect } from './effect';
 import { extractEffects, postExtractEffects } from './extract-effects';
 import { initMainState, initState } from './init-state';
 import { MainComp } from './main-comp';
@@ -12,6 +12,7 @@ import { reduceSettings, Settings } from './settings';
 import { produce } from 'immer';
 import { useLoadState } from './assets';
 import { provideMusic } from './sound';
+import { Effect } from './effect-types';
 
 function reduceWithEffects(state: State, action: Action): { state: State, effects: Effect[] | undefined } {
   switch (state.t) {

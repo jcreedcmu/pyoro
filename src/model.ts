@@ -1,5 +1,5 @@
 import { produce } from 'immer';
-import { Animation, Animator, applyGameAnimation, applyIfaceAnimation, duration } from './animation';
+import { applyGameAnimation, applyIfaceAnimation, duration } from './animation';
 import { cameraZoomOfWorldFromView } from './camera';
 import { COMBO_THRESHOLD, editTiles, NUM_TILES, PLAYER_WEIGHT, rotateTile, tools } from './constants';
 import { expandBoundRect, isInterfaceOnlyMove, setWorldFromView } from './game-state-access';
@@ -14,9 +14,10 @@ import { Combo, GameState, Player, getCurrentLevel, getCurrentLevelData, getInit
 import { getCanvasFromView, getFieldTiles, getWorldFromView, getWorldFromViewTiles } from './transforms';
 import { DynamicTile, Facing, MotiveMove, Move, PlayerSprite, Tile, Tool } from './types';
 import { clamp, mapValues, max } from './util';
-import { ViewData, WidgetPoint } from './view';
 import { EntityId, EntityState, entityWeight, eqEntityId } from './entity';
 import { dynamicTileOfGameState, tileOfGameState } from './board';
+import { Animation, Animator } from './animation-types';
+import { ViewData, WidgetPoint } from './view-data';
 
 function motiveOfMove(move: MotiveMove): Point {
   switch (move) {

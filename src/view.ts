@@ -17,12 +17,7 @@ import { Item, PlayerSprite, Tile, ToolTile } from './types';
 import * as u from './util';
 import { rgba } from './util';
 import { MobileType } from './entity';
-
-export type WidgetPoint =
-  | { t: 'Toolbar', tilePoint: Point }
-  | { t: 'World', p_in_world: Point }
-  | { t: 'None', p_in_canvas: Point }
-  ;
+import { WidgetPoint, ViewData } from './view-data';
 
 // Functional View Data
 export type FView = {
@@ -30,20 +25,6 @@ export type FView = {
   vd: ViewData;
   spriteImg: HTMLImageElement;
 }
-
-/**
- * Geometry of the drawing surface. `wsize` and `origin` are measured in
- * *canvas units*, which are css pixels divided by `zoom`, and all
- * drawing happens in canvas units. `fsize` is in view pixels, which are
- * canvas units divided by `SCALE`.
- */
-export type ViewData = {
-  wsize: Point, // the canvas's size
-  origin: Point, // the origin of the play area, as an offset within the canvas
-  fsize: Point, // the play area's size, in view pixels
-  zoom: number, // css pixels per canvas unit
-  clientOrigin: Point, // where the canvas sits in the window, in css pixels
-};
 
 /** The play field's rect within the canvas, in canvas units. */
 export function fieldRectInCanvas(vd: ViewData): Rect {

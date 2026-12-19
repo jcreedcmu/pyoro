@@ -1,14 +1,13 @@
-import { Action, KeyBindableAction } from './action';
-import { Animator } from './animation';
-import { ExternalKeyBind } from './bindings';
 import { RenameLevelData } from './core/rename-level';
-import { Effect } from './effect';
 import { GameState } from './game-state';
 import { Point } from './lib/point';
 import { SE2 } from './lib/se2';
 import { Dict } from './lib/types';
 import { DynamicTile, Move } from './types';
-import { ViewData } from './view';
+import { KeyBindableAction, ExternalKeyBind, KeyBindableToolState } from './key-bindable';
+import { Animator } from './animation-types';
+import { Effect } from './effect-types';
+import { ViewData } from './view-data';
 
 export type AnimState = {
   animator: Animator,
@@ -104,17 +103,6 @@ export type TestToolState = {
   testIx: number,
   testTime: number
 };
-
-export type KeyBindableTool =
-  | 'play_tool'
-  | 'hand_tool'
-  | 'pencil_tool'
-  ;
-
-// These are amenable to keybindings because they have no arguments
-export type KeyBindableToolState =
-  | { t: KeyBindableTool }
-  ;
 
 export type ToolState =
   | KeyBindableToolState

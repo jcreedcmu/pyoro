@@ -8,7 +8,7 @@ import { initMainState } from '../src/init-state';
 import { Point } from '../src/lib/point';
 import { apply, compose, inverse, SE2 } from '../src/lib/se2';
 import { getCanvasFromView } from '../src/transforms';
-import { ViewData } from '../src/view';
+import { ViewData } from '../src/view-data';
 
 const vd: ViewData = {
   origin: { x: 100, y: 50 }, wsize: { x: 800, y: 600 },

@@ -1,22 +1,14 @@
 import { Setter } from "./optic";
 import { Point } from "./lib/point";
 import { SE2 } from "./lib/se2";
-import { Command, PanelStateFieldTypes } from "./reduce";
-import { ButtonedTileFields, DoorTileFields, KeyBindableToolState, MainState, TimedTileFields, ToolState } from "./state";
+import { PanelStateFieldTypes } from "./reduce";
+import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields, ToolState } from "./state";
 import * as testTools from './test-tools';
-import { Move } from "./types";
-import { ViewData } from "./view";
 import { SettingsAction } from "./settings";
+import { KeyBindableAction } from "./key-bindable";
+import { ViewData } from "./view-data";
 
 export type Dispatch = (a: Action) => void;
-
-// These are amenable to keybindings because they have no arguments
-// (well, none beyond the one argument of the wrapper)
-export type KeyBindableAction =
-  | { t: 'doCommand', command: Command }
-  | { t: 'doMove', move: Move }
-  | { t: 'setCurrentToolState', toolState: KeyBindableToolState }
-  ;
 
 export type Action =
   | { t: 'keyUp', key: string, code: string, name: string }
