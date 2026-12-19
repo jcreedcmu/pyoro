@@ -3,13 +3,11 @@ import { Animator } from './animation';
 import { ExternalKeyBind } from './bindings';
 import { RenameLevelData } from './core/rename-level';
 import { Effect } from './effect';
-import { EntityState } from './entity';
-import { DynamicLayer } from './layer';
-import { LevelData } from './level';
+import { Level, LevelData } from './level';
 import { Point } from './lib/point';
 import { SE2 } from './lib/se2';
 import { Dict } from './lib/types';
-import { Bus, DynamicTile, Facing, Item, Move, PlayerSprite } from './types';
+import { DynamicTile, Facing, Item, Move, PlayerSprite } from './types';
 import { ViewData } from './view';
 
 export type Combo = undefined | { t: 'combo', dir: Point, rep: number };
@@ -56,16 +54,6 @@ export type IfaceState = {
 };
 
 export type Inventory = Partial<Record<Item, number>>;
-
-/**
- * The type of level data "in flight", as we're playing the game.
- */
-export type Level = {
-  overlay: DynamicLayer,
-  entityCounter: number,
-  busState: Record<Bus, boolean>,
-  entities: EntityState[],
-}
 
 // XXX may want to move other stuff into level state
 export type GameState = {
@@ -136,10 +124,6 @@ export const init_player: Player = {
   flipState: 'right',
   impetus: { x: 0, y: 0 },
 };
-
-export function getEmptyOverlay(): DynamicLayer {
-  return { tiles: {} };
-}
 
 
 // In the interface, not in the model

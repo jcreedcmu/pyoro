@@ -1,9 +1,8 @@
 import { produce } from "immer";
-import { entityOfDynamicTile, EntityState, getMobileId } from "./entity";
-import { DynamicLayer, emptyTile, getItem, putItem } from "./layer";
+import { entityOfDynamicTile, EntityState, MobileId } from "./entity";
+import { DynamicLayer, emptyTile, getEmptyOverlay, getItem, putItem } from "./layer";
 import { Point, vdiag } from "./lib/point";
 import { Brect } from "./lib/types";
-import { getEmptyOverlay, Level } from "./state";
 import { Bus } from "./types";
 import { thickRectOfBrect } from "./util";
 
@@ -14,6 +13,26 @@ export type LevelData = {
   initOverlay: DynamicLayer,
   boundRect: Brect,
   busState: Record<Bus, boolean>,
+}
+
+/**
+ * The type of level data "in flight", as we're playing the game.
+ */
+export type Level = {
+  overlay: DynamicLayer,
+  entityCounter: number,
+  busState: Record<Bus, boolean>,
+  entities: EntityState[],
+}
+
+export function getMobileId(level: Level): [Level, MobileId] {
+  const ec = level.entityCounter;
+  return [
+    produce(level, l => {
+      l.entityCounter = ec + 1;
+    }),
+    `mobile${ec}`
+  ];
 }
 
 /**

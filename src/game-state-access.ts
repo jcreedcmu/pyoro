@@ -1,13 +1,12 @@
 import { produce } from 'immer';
 import { EntityState, MobileId } from './entity';
-import { initMainState } from './init-state';
 import { DynamicLayer, isEmptyTile, pointMapEntries, putDynamicTile } from './layer';
-import { emptyLevelData, LevelData, mkLevel } from './level';
+import { emptyLevelData, Level, LevelData, mkLevel } from './level';
 import { Point } from './lib/point';
 import { SE2 } from './lib/se2';
 import { Brect } from "./lib/types";
 import { isUnbreathable, itemTimeLimit } from './model-utils';
-import { GameState, IfaceState, Level, MainState } from './state';
+import { GameState, IfaceState, init_player, MainState } from './state';
 import { Item, Move } from './types';
 import { boundBrect, pointInBrect } from './util';
 import { tileOfGameState } from './model';
@@ -85,7 +84,7 @@ export function resetRoom(state: GameState): GameState {
   state = setOverlay(state, { tiles: {} });
 
   const last_save = state.lastSave;
-  const newPlayer = produce(initMainState.game.player, p => {
+  const newPlayer = produce(init_player, p => {
     p.pos = last_save;
   });
   return produce(state, s => {

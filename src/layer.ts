@@ -180,3 +180,7 @@ export function pointMapEntries<T>(pointMap: PointMap<T>): PointMapEntry<T>[] {
     return { loc: { x, y }, value: v };
   });
 }
+
+export function getEmptyOverlay(): DynamicLayer {
+  return { tiles: {} };
+}

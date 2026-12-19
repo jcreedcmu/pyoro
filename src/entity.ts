@@ -1,8 +1,5 @@
-import { produce } from 'immer';
 import { Point } from './lib/point';
-import { GameState, Level } from './state';
 import { DynamicTile, Tile } from './types';
-import { getMobileById } from './game-state-access';
 
 export type EntityId =
   | { t: 'player' }
@@ -51,30 +48,9 @@ export function entityWeight(etp: MobileType): number {
   }
 }
 
-export function getMobileId(level: Level): [Level, MobileId] {
-  const ec = level.entityCounter;
-  return [
-    produce(level, l => {
-      l.entityCounter = ec + 1;
-    }),
-    `mobile${ec}`
-  ];
-}
-
 export function eqEntityId(a: EntityId, b: EntityId): boolean {
   switch (a.t) {
     case 'player': return b.t == 'player';
     case 'mobileId': return b.t == 'mobileId' && a.id == b.id;
-  }
-}
-
-export function getEntityInfo(state: GameState, entity: EntityId): EntityInfo {
-  switch (entity.t) {
-    case 'player': return { t: 'player' };
-    case 'mobileId': return {
-      t: 'mobileId',
-      id: entity.id,
-      mtp: getMobileById(state, entity.id)!.etp
-    };
   }
 }

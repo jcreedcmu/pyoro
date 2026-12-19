@@ -19,6 +19,10 @@ test:
 	npm test
 
 
+.PHONY: cycles
+cycles:
+	python3 scripts/cycles.py
+
 .PHONY: docs
 docs:
 	npm run docs

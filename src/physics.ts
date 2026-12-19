@@ -3,7 +3,8 @@ import { entityAtPoint, ForcedBlock, ForceType, genImpetus, isGrabbable, isOpenI
 import { Point, vadd, vm, vplus, vsub } from './lib/point';
 import { GameState } from "./state";
 import { Tile } from "./types";
-import { EntityId, EntityInfo, getEntityInfo } from "./entity";
+import { EntityId, EntityInfo } from "./entity";
+import { getMobileById } from "./game-state-access";
 
 export type SupportData = {
   rpos: Point,
@@ -363,4 +364,15 @@ export function entityTick(state: GameState, tickContext: TickContext, entityId:
     forced,
     posture,
   };
+}
+
+export function getEntityInfo(state: GameState, entity: EntityId): EntityInfo {
+  switch (entity.t) {
+    case 'player': return { t: 'player' };
+    case 'mobileId': return {
+      t: 'mobileId',
+      id: entity.id,
+      mtp: getMobileById(state, entity.id)!.etp
+    };
+  }
 }
