@@ -5,10 +5,9 @@ import { emptyTile, putDynamicTile, putTileInDynamicLayer, tileEq } from './laye
 import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from './camera';
 import { vlerp, vplus, vscale, vsub } from './lib/point';
 import { compose, translate } from './lib/se2';
-import { computeCombo } from './model';
 import { itemTimeLimit } from './model-utils';
 import { IfaceState, MainState } from './state';
-import { GameState, getCurrentLevel, getCurrentLevelData, getOverlay } from './game-state';
+import { GameState, getCurrentLevel, getCurrentLevelData, getOverlay, computeCombo } from './game-state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
 import { dynamicTileOfGameState, tileOfGameState } from './board';
 import { Animation } from './animation-types';

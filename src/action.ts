@@ -1,10 +1,8 @@
 import { Setter } from "./optic";
 import { Point } from "./lib/point";
 import { SE2 } from "./lib/se2";
-import { PanelStateFieldTypes } from "./reduce";
-import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields, ToolState } from "./state";
+import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields, ToolState, PanelStateFieldTypes, SettingsAction } from "./state";
 import * as testTools from './test-tools';
-import { SettingsAction } from "./settings";
 import { KeyBindableAction } from "./key-bindable";
 import { ViewData } from "./view-data";
 

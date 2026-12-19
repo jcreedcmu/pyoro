@@ -80,6 +80,19 @@ export type SettingsState = {
   keyModal: ExternalKeyBind | undefined,
 };
 
+export type SettingsAction =
+  | { t: 'cancel' }
+  | { t: 'ok' }
+  | { t: 'reset' }
+  | { t: 'setMusicVolume', val: number }
+  | { t: 'setSfxVolume', val: number }
+  | { t: 'setDebugImpetus', val: boolean }
+  | { t: 'setControlPad', val: ControlPadSetting }
+  | { t: 'removeKeyBind', keysym: string }
+  | { t: 'openChooseKey', ekb: ExternalKeyBind }
+  | { t: 'addKeyBind', keysym: string, ekb: ExternalKeyBind }
+  ;
+
 export type State =
   | { t: 'main', state: MainState }
   | { t: 'settings', prev: MainState, settingsState: SettingsState }
@@ -91,6 +104,15 @@ export type State =
 export type TimedTileFields = { phase: string, on_for: string, off_for: string };
 export type ButtonedTileFields = { x: string, y: string };
 export type DoorTileFields = { destinationLevel: string };
+
+/**
+ * The type of fields in panel state
+ */
+export type PanelStateFieldTypes =
+  { [P in keyof TimedTileFields]: { t: 'setPanelStateField', key: P, value: TimedTileFields[P] } }
+  & { [P in keyof ButtonedTileFields]: { t: 'setPanelStateField', key: P, value: ButtonedTileFields[P] } }
+  & { [P in keyof DoorTileFields]: { t: 'setPanelStateField', key: P, value: DoorTileFields[P] } }
+  ;
 
 export type ModifyPanelState =
   | { t: 'none' }

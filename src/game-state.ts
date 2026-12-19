@@ -1,7 +1,7 @@
 import { EntityState, MobileId } from './entity';
 import { DynamicLayer } from './layer';
 import { Level, LevelData } from './level';
-import { Point } from './lib/point';
+import { Point, vequal } from './lib/point';
 import { Brect } from './lib/types';
 import { Facing, Item, PlayerSprite } from './types';
 
@@ -65,4 +65,16 @@ export function getOverlay(state: GameState): DynamicLayer {
 
 export function getMobileById(state: GameState, id: MobileId): EntityState | undefined {
   return state.currentLevelState.entities.find(x => x.id == id);
+}
+
+export function computeCombo(c: Combo, motion: Point): Combo {
+  if (c == undefined) {
+    return { t: 'combo', dir: motion, rep: 1 };
+  }
+  if (vequal(c.dir, motion)) {
+    return { t: 'combo', dir: motion, rep: c.rep + 1 };
+  }
+  else {
+    return { t: 'combo', dir: motion, rep: 1 };
+  }
 }

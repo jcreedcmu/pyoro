@@ -1,26 +1,13 @@
 import { produce } from 'immer';
 import * as React from 'react';
 import { DEBUG } from './debug';
-import { ControlPadSetting, MainState, SettingsState } from './state';
+import { ControlPadSetting, MainState, SettingsState, SettingsAction } from './state';
 import { actionOfExternalKeyBind, allKeyBinds } from './bindings';
 import { key } from './key';
 import { initSettingsState } from './init-state';
 import { KeyBindableAction, ExternalKeyBind } from './key-bindable';
 
 type Dispatch = (action: SettingsAction) => void;
-
-export type SettingsAction =
-  | { t: 'cancel' }
-  | { t: 'ok' }
-  | { t: 'reset' }
-  | { t: 'setMusicVolume', val: number }
-  | { t: 'setSfxVolume', val: number }
-  | { t: 'setDebugImpetus', val: boolean }
-  | { t: 'setControlPad', val: ControlPadSetting }
-  | { t: 'removeKeyBind', keysym: string }
-  | { t: 'openChooseKey', ekb: ExternalKeyBind }
-  | { t: 'addKeyBind', keysym: string, ekb: ExternalKeyBind }
-  ;
 
 export type SettingsProps = {
   prev: MainState,

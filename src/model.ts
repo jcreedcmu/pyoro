@@ -5,12 +5,12 @@ import { COMBO_THRESHOLD, editTiles, NUM_TILES, PLAYER_WEIGHT, rotateTile, tools
 import { expandBoundRect, isInterfaceOnlyMove, setWorldFromView } from './game-state-access';
 import { DynamicLayer, dynamicOfTile, emptyTile, isEmptyTile, pointMapEntries, putDynamicTile, removeDynamicTile, tileEq } from './layer';
 import { LevelData } from './level';
-import { Point, vadd, vequal, vm2, vplus, vsub } from './lib/point';
+import { Point, vadd, vm2, vplus, vsub } from './lib/point';
 import { apply, composen, inverse, translate } from './lib/se2';
 import { entityAtPoint, ForcedBlock, ForceType, getItem, isClimb, isDeadly, isSupportedInStateExcluding } from './model-utils';
 import { entityTick, fblock, SupportData } from './physics';
 import { IfaceState, MainState, ModifyPanelState, ToolState } from "./state";
-import { Combo, GameState, Player, getCurrentLevel, getCurrentLevelData, getInitOverlay, getOverlay } from "./game-state";
+import { GameState, Player, getCurrentLevel, getCurrentLevelData, getInitOverlay, getOverlay } from "./game-state";
 import { getCanvasFromView, getFieldTiles, getWorldFromView, getWorldFromViewTiles } from './transforms';
 import { DynamicTile, Facing, MotiveMove, Move, PlayerSprite, Tile, Tool } from './types';
 import { clamp, mapValues, max } from './util';
@@ -564,16 +564,4 @@ export function getAllLevels(s: GameState): Record<string, LevelData> {
       busState: ld.busState,
     };
   });
-}
-
-export function computeCombo(c: Combo, motion: Point): Combo {
-  if (c == undefined) {
-    return { t: 'combo', dir: motion, rep: 1 };
-  }
-  if (vequal(c.dir, motion)) {
-    return { t: 'combo', dir: motion, rep: c.rep + 1 };
-  }
-  else {
-    return { t: 'combo', dir: motion, rep: 1 };
-  }
 }

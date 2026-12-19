@@ -7,7 +7,7 @@ import { putDynamicTile, weakTileEq } from './layer';
 import { logger } from './debug';
 import { animator_for_move, handle_toolbar_mousedown, handle_world_drag, handle_world_mousedown, renderGameAnims, renderIfaceAnims } from './model';
 import { runSetter } from './optic';
-import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields } from './state';
+import { MainState } from './state';
 import * as testTools from './test-tools';
 import { DynamicTile, Move, Tile } from './types';
 import { getFieldTiles } from './transforms';
@@ -19,15 +19,6 @@ import { tileOfGameState } from './board';
 import { Animation } from './animation-types';
 import { Command } from './key-bindable';
 
-
-/**
- * The type of fields in panel state
- */
-export type PanelStateFieldTypes =
-  { [P in keyof TimedTileFields]: { t: 'setPanelStateField', key: P, value: TimedTileFields[P] } }
-  & { [P in keyof ButtonedTileFields]: { t: 'setPanelStateField', key: P, value: ButtonedTileFields[P] } }
-  & { [P in keyof DoorTileFields]: { t: 'setPanelStateField', key: P, value: DoorTileFields[P] } }
-  ;
 
 export function reduceCommand(s: MainState, cmd: Command): MainState {
   switch (cmd) {
