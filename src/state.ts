@@ -3,26 +3,12 @@ import { Animator } from './animation';
 import { ExternalKeyBind } from './bindings';
 import { RenameLevelData } from './core/rename-level';
 import { Effect } from './effect';
-import { Level, LevelData } from './level';
+import { GameState } from './game-state';
 import { Point } from './lib/point';
 import { SE2 } from './lib/se2';
 import { Dict } from './lib/types';
-import { DynamicTile, Facing, Item, Move, PlayerSprite } from './types';
+import { DynamicTile, Move } from './types';
 import { ViewData } from './view';
-
-export type Combo = undefined | { t: 'combo', dir: Point, rep: number };
-
-export type Player = {
-  dead: boolean,
-  oxygen: number,
-  animState: PlayerSprite,
-  flipState: Facing,
-  pos: Point,
-  combo: Combo,
-  prevPos: Point,
-  posOffset?: Point, // undefined in all non-animated GameStates
-  impetus: Point,
-};
 
 export type AnimState = {
   animator: Animator,
@@ -52,19 +38,6 @@ export type IfaceState = {
   mouse: MouseState,
   vd: ViewData | null,
 };
-
-export type Inventory = Partial<Record<Item, number>>;
-
-// XXX may want to move other stuff into level state
-export type GameState = {
-  player: Player,
-  currentLevelState: Level,
-  levels: Record<string, LevelData>,
-  currentLevel: string,
-  inventory: Inventory,
-  lastSave: Point,
-  time: number,
-}
 
 /**
  * This is state which we don't expect to do rerenders based on it
@@ -113,17 +86,6 @@ export type State =
   | { t: 'settings', prev: MainState, settingsState: SettingsState }
   | { t: 'title' }
   ;
-
-export const init_player: Player = {
-  oxygen: 0,
-  dead: false,
-  pos: { x: 0, y: 0 },
-  combo: undefined,
-  prevPos: { x: 0, y: 0 },
-  animState: 'player',
-  flipState: 'right',
-  impetus: { x: 0, y: 0 },
-};
 
 
 // In the interface, not in the model

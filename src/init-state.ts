@@ -3,7 +3,8 @@ import { centeredWorldFromView, defaultCameraZoom } from "./camera";
 import { NUM_TILES } from "./constants";
 import { mkLevel } from "./level";
 import { allLevels } from "./level-data";
-import { MainState, SettingsState, State, init_player } from "./state";
+import { MainState, SettingsState, State } from "./state";
+import { init_player } from "./game-state";
 import { mapValues } from "./util";
 
 export const initState: State = {

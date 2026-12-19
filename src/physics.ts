@@ -1,7 +1,7 @@
 import { tileOfGameState } from "./model";
 import { entityAtPoint, ForcedBlock, ForceType, genImpetus, isGrabbable, isOpenInState, isOpenInStateExcluding, Posture } from './model-utils';
 import { Point, vadd, vm, vplus, vsub } from './lib/point';
-import { GameState } from "./state";
+import { GameState } from "./game-state";
 import { Tile } from "./types";
 import { EntityId, EntityInfo } from "./entity";
 import { getMobileById } from "./game-state-access";

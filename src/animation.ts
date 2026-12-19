@@ -9,7 +9,8 @@ import { compose, translate } from './lib/se2';
 import { computeCombo, dynamicTileOfGameState, tileOfGameState } from './model';
 import { itemTimeLimit } from './model-utils';
 import { PhysicsEntityState } from './physics';
-import { GameState, IfaceState, MainState } from './state';
+import { IfaceState, MainState } from './state';
+import { GameState } from './game-state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
 import { Bus, Facing, Item, PlayerSprite } from './types';
 

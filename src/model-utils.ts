@@ -3,7 +3,7 @@ import { EntityId, EntityState, MobileType } from "./entity";
 import { emptyTile, tileEq, TileResolutionContext } from "./layer";
 import { Point, vadd, vequal } from "./lib/point";
 import { tileOfGameState } from "./model";
-import { GameState, Player } from "./state";
+import { GameState, Player } from "./game-state";
 import { Item, Tile } from "./types";
 
 export type Posture = 'stand' | 'attachWall' | 'crouch' | 'dead';

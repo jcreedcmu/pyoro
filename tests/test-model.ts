@@ -2,7 +2,7 @@ import { FULL_IMPETUS } from '../src/constants';
 import { boxTile, dynamicOfTile, emptyTile, mapPointMap, PointMap } from '../src/layer';
 import { _putTileInGameStateInitOverlay, animateMove, getAllLevels, renderGameAnims, tileOfGameState } from '../src/model';
 import { executeMove, motionTestPasses, motionTestSuite, testInitialGameState } from '../src/test-motion';
-import { GameState, init_player } from '../src/state';
+import { GameState, init_player } from '../src/game-state';
 import { Tile, Move, DynamicTile } from '../src/types';
 import { getVerticalImpetus } from '../src/player-accessors';
 import { LevelData, mkLevel } from '../src/level';
