@@ -19,9 +19,9 @@ test:
 	npm test
 
 
-.PHONY: cycles
-cycles:
-	python3 scripts/cycles.py
+.PHONY: lint
+lint:
+	npm run lint
 
 .PHONY: docs
 docs:
