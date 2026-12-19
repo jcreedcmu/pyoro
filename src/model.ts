@@ -2,42 +2,21 @@ import { produce } from 'immer';
 import { Animation, Animator, applyGameAnimation, applyIfaceAnimation, duration } from './animation';
 import { cameraZoomOfWorldFromView } from './camera';
 import { COMBO_THRESHOLD, editTiles, NUM_TILES, PLAYER_WEIGHT, rotateTile, tools } from './constants';
-import { expandBoundRect, getBoundRect, getCurrentLevel, getCurrentLevelData, getInitOverlay, getMobileById, getOverlay, isInterfaceOnlyMove, setWorldFromView } from './game-state-access';
-import { DynamicLayer, dynamicOfTile, dynamicTileOfStack, emptyTile, isEmptyTile, LayerStack, pointMapEntries, putDynamicTile, removeDynamicTile, tileEq, tileOfStack } from './layer';
+import { expandBoundRect, isInterfaceOnlyMove, setWorldFromView } from './game-state-access';
+import { DynamicLayer, dynamicOfTile, emptyTile, isEmptyTile, pointMapEntries, putDynamicTile, removeDynamicTile, tileEq } from './layer';
 import { LevelData } from './level';
 import { Point, vadd, vequal, vm2, vplus, vsub } from './lib/point';
 import { apply, composen, inverse, translate } from './lib/se2';
-import { Board, entityAtPoint, ForcedBlock, ForceType, getItem, isClimb, isDeadly, isSupportedInStateExcluding } from './model-utils';
+import { entityAtPoint, ForcedBlock, ForceType, getItem, isClimb, isDeadly, isSupportedInStateExcluding } from './model-utils';
 import { entityTick, fblock, SupportData } from './physics';
 import { IfaceState, MainState, ModifyPanelState, ToolState } from "./state";
-import { Combo, GameState, Player } from "./game-state";
+import { Combo, GameState, Player, getCurrentLevel, getCurrentLevelData, getInitOverlay, getOverlay } from "./game-state";
 import { getCanvasFromView, getFieldTiles, getWorldFromView, getWorldFromViewTiles } from './transforms';
 import { DynamicTile, Facing, MotiveMove, Move, PlayerSprite, Tile, Tool } from './types';
 import { clamp, mapValues, max } from './util';
 import { ViewData, WidgetPoint } from './view';
 import { EntityId, EntityState, entityWeight, eqEntityId } from './entity';
-
-function layerStackOfState(s: GameState): LayerStack {
-  return {
-    t: 'overlay',
-    top: getOverlay(s),
-    rest: { t: 'base', layer: getInitOverlay(s) }
-  };
-}
-
-function boardOfState(s: GameState): Board {
-  return {
-    player: s.player,
-    trc: {
-      busState: getCurrentLevel(s).busState,
-      layerStack: layerStackOfState(s),
-      time: s.time,
-      playerPos: s.player.pos,
-      playerPrevPos: s.player.prevPos,
-      boundRect: getBoundRect(s),
-    }
-  };
-}
+import { dynamicTileOfGameState, tileOfGameState } from './board';
 
 function motiveOfMove(move: MotiveMove): Point {
   switch (move) {
@@ -71,17 +50,6 @@ export function tileOfState(s: MainState, p: Point, viewIntent?: boolean): Tile 
 
 export function dynamicTileOfState(s: MainState, p: Point): DynamicTile {
   return dynamicTileOfGameState(s.game, p);
-}
-
-// XXX move to model-utils to reduce circularity?
-export function tileOfGameState(s: GameState, p: Point, viewIntent?: boolean): Tile {
-  const { player, trc } = boardOfState(s);
-  return tileOfStack(trc.layerStack, p, trc, viewIntent);
-}
-
-export function dynamicTileOfGameState(s: GameState, p: Point): DynamicTile {
-  const { player, trc } = boardOfState(s);
-  return dynamicTileOfStack(trc.layerStack, p);
 }
 
 export function _putTileInGameStateInitOverlay(s: GameState, p: Point, t: DynamicTile): GameState {

@@ -1,6 +1,6 @@
 import { produce } from 'immer';
 import { COMBO_THRESHOLD, editTiles, guiData, NUM_INVENTORY_ITEMS, NUM_TILES, rotateTile, SCALE, TILE_SIZE, tools } from './constants';
-import { getBoundRect, getCurrentLevel, getCurrentLevelData, isToolbarActive } from './game-state-access';
+import { isToolbarActive } from './game-state-access';
 import { emptyTile, getItem, PointMap, putItem } from './layer';
 import { fillRect, fillText, pathRect, strokeRect } from './lib/dutil';
 import { int, Point, vdiag, vint, vm, vm2, vplus, vscale, vsub } from './lib/point';
@@ -10,7 +10,7 @@ import { Rect } from './lib/types';
 import { DEBUG } from './debug';
 import { renderGameAnims, renderIfaceAnims, show_empty_tile_override, tileOfState } from './model';
 import { IfaceState, MainState } from './state';
-import { Combo, GameState } from './game-state';
+import { Combo, GameState, getBoundRect, getCurrentLevel, getCurrentLevelData } from './game-state';
 import { getTestState } from './test-state';
 import { getCanvasFromWorld, getWorldFromCanvas, getWorldFromView } from './transforms';
 import { Item, PlayerSprite, Tile, ToolTile } from './types';

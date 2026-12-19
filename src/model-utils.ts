@@ -1,10 +1,10 @@
 import { FULL_IMPETUS, MAX_CLIMB_WEIGHT } from "./constants";
 import { EntityId, EntityState, MobileType } from "./entity";
-import { emptyTile, tileEq, TileResolutionContext } from "./layer";
+import { emptyTile, tileEq } from "./layer";
 import { Point, vadd, vequal } from "./lib/point";
-import { tileOfGameState } from "./model";
-import { GameState, Player } from "./game-state";
+import { GameState } from "./game-state";
 import { Item, Tile } from "./types";
+import { tileOfGameState } from "./board";
 
 export type Posture = 'stand' | 'attachWall' | 'crouch' | 'dead';
 
@@ -85,11 +85,6 @@ export function genImpetus(tile: Tile): Point {
   if (tileEq(tile, { t: 'up_box' })) return { x: 0, y: FULL_IMPETUS };
   return { x: 0, y: 1 };
 }
-
-export type Board = {
-  player: Player,
-  trc: TileResolutionContext,
-};
 
 /**
  * A block adjoining an entity with a force applied to it. The `pos`

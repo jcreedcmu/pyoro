@@ -1,6 +1,6 @@
 import { FULL_IMPETUS } from '../src/constants';
 import { boxTile, dynamicOfTile, emptyTile, mapPointMap, PointMap } from '../src/layer';
-import { _putTileInGameStateInitOverlay, animateMove, getAllLevels, renderGameAnims, tileOfGameState } from '../src/model';
+import { _putTileInGameStateInitOverlay, animateMove, getAllLevels, renderGameAnims } from '../src/model';
 import { executeMove, motionTestPasses, motionTestSuite, testInitialGameState } from '../src/test-motion';
 import { GameState, init_player } from '../src/game-state';
 import { Tile, Move, DynamicTile } from '../src/types';
@@ -8,6 +8,7 @@ import { getVerticalImpetus } from '../src/player-accessors';
 import { LevelData, mkLevel } from '../src/level';
 import { allLevels } from '../src/level-data';
 import { entityTick, targetPhase, TargetPhaseContext } from '../src/physics';
+import { tileOfGameState } from '../src/board';
 
 describe('Entity tick', () => {
   it('should be impetus-neutral while climbing ladder', () => {

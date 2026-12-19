@@ -1,36 +1,15 @@
 import { produce } from 'immer';
 import { EntityState, MobileId } from './entity';
 import { DynamicLayer, isEmptyTile, pointMapEntries, putDynamicTile } from './layer';
-import { emptyLevelData, Level, LevelData, mkLevel } from './level';
+import { emptyLevelData, mkLevel } from './level';
 import { Point } from './lib/point';
 import { SE2 } from './lib/se2';
-import { Brect } from "./lib/types";
 import { isUnbreathable, itemTimeLimit } from './model-utils';
 import { IfaceState, MainState } from './state';
-import { GameState, init_player } from './game-state';
+import { GameState, getBoundRect, getCurrentLevelData, init_player } from './game-state';
 import { Item, Move } from './types';
 import { boundBrect, pointInBrect } from './util';
-import { tileOfGameState } from './model';
-
-export function getCurrentLevel(state: GameState): Level {
-  return state.currentLevelState;
-}
-
-export function getCurrentLevelData(state: GameState): LevelData {
-  return state.levels[state.currentLevel];
-}
-
-export function getBoundRect(state: GameState): Brect {
-  return getCurrentLevelData(state).boundRect;
-}
-
-export function getInitOverlay(state: GameState): DynamicLayer {
-  return getCurrentLevelData(state).initOverlay;
-}
-
-export function getOverlay(state: GameState): DynamicLayer {
-  return getCurrentLevel(state).overlay;
-}
+import { tileOfGameState } from './board';
 
 export function setOverlay(state: GameState, overlay: DynamicLayer): GameState {
   return produce(state, s => { s.currentLevelState.overlay = overlay; });
@@ -100,10 +79,6 @@ export function setWorldFromView(state: IfaceState, world_from_view: SE2): Iface
   return produce(state, s => {
     s.world_from_view = world_from_view;
   });
-}
-
-export function getMobileById(state: GameState, id: MobileId): EntityState | undefined {
-  return state.currentLevelState.entities.find(x => x.id == id);
 }
 
 export function setMobileById(state: GameState, id: MobileId, es: EntityState): GameState {

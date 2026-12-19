@@ -1,18 +1,19 @@
 import { produce } from 'immer';
 import { NUM_TILES, TILE_SIZE } from './constants';
 import { EntityState, MobileId } from './entity';
-import { deleteMobile, getCurrentLevel, getCurrentLevelData, getOverlay, resetRoom, setCurrentLevel, setMobileById, setWorldFromView, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
+import { deleteMobile, resetRoom, setCurrentLevel, setMobileById, setWorldFromView, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
 import { emptyTile, putDynamicTile, putTileInDynamicLayer, tileEq } from './layer';
 import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from './camera';
 import { Point, vlerp, vplus, vscale, vsub } from './lib/point';
 import { compose, translate } from './lib/se2';
-import { computeCombo, dynamicTileOfGameState, tileOfGameState } from './model';
+import { computeCombo } from './model';
 import { itemTimeLimit } from './model-utils';
 import { PhysicsEntityState } from './physics';
 import { IfaceState, MainState } from './state';
-import { GameState } from './game-state';
+import { GameState, getCurrentLevel, getCurrentLevelData, getOverlay } from './game-state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
 import { Bus, Facing, Item, PlayerSprite } from './types';
+import { dynamicTileOfGameState, tileOfGameState } from './board';
 
 /**
  * An `Animation` is the type of all changes to the game state that

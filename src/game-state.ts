@@ -1,5 +1,8 @@
+import { EntityState, MobileId } from './entity';
+import { DynamicLayer } from './layer';
 import { Level, LevelData } from './level';
 import { Point } from './lib/point';
+import { Brect } from './lib/types';
 import { Facing, Item, PlayerSprite } from './types';
 
 export type Combo = undefined | { t: 'combo', dir: Point, rep: number };
@@ -39,3 +42,27 @@ export const init_player: Player = {
   flipState: 'right',
   impetus: { x: 0, y: 0 },
 };
+
+export function getCurrentLevel(state: GameState): Level {
+  return state.currentLevelState;
+}
+
+export function getCurrentLevelData(state: GameState): LevelData {
+  return state.levels[state.currentLevel];
+}
+
+export function getBoundRect(state: GameState): Brect {
+  return getCurrentLevelData(state).boundRect;
+}
+
+export function getInitOverlay(state: GameState): DynamicLayer {
+  return getCurrentLevelData(state).initOverlay;
+}
+
+export function getOverlay(state: GameState): DynamicLayer {
+  return getCurrentLevel(state).overlay;
+}
+
+export function getMobileById(state: GameState, id: MobileId): EntityState | undefined {
+  return state.currentLevelState.entities.find(x => x.id == id);
+}
