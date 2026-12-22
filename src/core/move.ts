@@ -9,7 +9,7 @@ import { Facing, MotiveMove, Move, PlayerSprite, Tile } from './types';
 import { clamp } from './util';
 import { EntityId, entityWeight, eqEntityId } from './entity';
 import { tileOfGameState } from './board';
-import { Animation } from './animation-types';
+import { GameAnimation } from './animation-types';
 
 function motiveOfMove(move: MotiveMove): Point {
   switch (move) {
@@ -37,7 +37,7 @@ function get_flip_state(move: MotiveMove): Facing | null {
   }
 }
 
-function forceBlock(s: GameState, pos: Point, tile: Tile): Animation[] {
+function forceBlock(s: GameState, pos: Point, tile: Tile): GameAnimation[] {
   switch (tile.t) {
     case 'fragile_box':
       return [{ t: 'MeltAnimation', pos }];
@@ -59,7 +59,7 @@ function forceBlock(s: GameState, pos: Point, tile: Tile): Animation[] {
   }
 }
 
-function getDoorPassAnim(s: GameState, move: Move): Animation[] | undefined {
+function getDoorPassAnim(s: GameState, move: Move): GameAnimation[] | undefined {
   const tileAt = tileOfGameState(s, s.player.pos);
   if (move == 'down' && tileAt.t == 'door') {
     const newLevel = tileAt.destinationLevel;
@@ -103,7 +103,7 @@ function getForceType(state: GameState, pos: Point): ForceType {
  * Compute what a motive move by a living player does.
  * @param state The state before the move
  * @param move The player's move
- * @returns A list of {@link Animation}s that result from the move.
+ * @returns A list of {@link GameAnimation}s that result from the move.
  *
  * The returned animations describe the move's effect on the game
  * state. Applying each animation in order yields the next state.
@@ -112,7 +112,7 @@ function getForceType(state: GameState, pos: Point): ForceType {
  * FUTURE: Maybe allow a DAG of animations related by causal
  * dependency. tom7 suggested this based on experience with Escape.
  */
-export function animateGameMove(state: GameState, move: MotiveMove): Animation[] {
+export function animateGameMove(state: GameState, move: MotiveMove): GameAnimation[] {
   // A *physics move* is a move that results in a normal tick of game
   // physics. If our move results in passage through a door, that
   // isn't a physics move.
@@ -122,7 +122,7 @@ export function animateGameMove(state: GameState, move: MotiveMove): Animation[]
   return animatePhysicsMoveWrapped(state, move);
 }
 
-function animatePhysicsMoveWrapped(state: GameState, move: MotiveMove): Animation[] {
+function animatePhysicsMoveWrapped(state: GameState, move: MotiveMove): GameAnimation[] {
   return [
     { t: 'EarlyGenericMoveAnimation' },
     ...animatePhysicsMove(state, move),
@@ -131,9 +131,9 @@ function animatePhysicsMoveWrapped(state: GameState, move: MotiveMove): Animatio
 }
 
 
-function animatePhysicsMove(state: GameState, move: MotiveMove): Animation[] {
+function animatePhysicsMove(state: GameState, move: MotiveMove): GameAnimation[] {
   const forcedBlocks: ForcedBlock[] = []
-  const anims: Animation[] = [];
+  const anims: GameAnimation[] = [];
 
   const player = state.player;
 

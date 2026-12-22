@@ -18,7 +18,7 @@ import { mkLevel } from './core/level';
 import { mod } from './core/util';
 import { getInitOverlay } from './core/game-state';
 import { tileOfGameState } from './core/board';
-import { Animation } from './core/animation-types';
+import { isGameAnimation, Animation } from './animation-types';
 import { Command } from './key-bindable';
 
 
@@ -109,7 +109,7 @@ function resolveAllAnimations(s: MainState, anims: Animation[]): MainState {
     settings: s.settings,
     nonVisibleState: s.nonVisibleState,
     iface: renderIfaceAnims(anims, 'complete', s),
-    game: renderGameAnims(anims, 'complete', s.game),
+    game: renderGameAnims(anims.filter(isGameAnimation), 'complete', s.game),
     anim: null,
     effects: [],
     modals: s.modals,

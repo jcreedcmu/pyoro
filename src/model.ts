@@ -1,6 +1,5 @@
 import { produce } from 'immer';
-import { applyIfaceAnimation } from './animation';
-import { duration } from './core/game-animation';
+import { applyIfaceAnimation, uiDuration } from './animation';
 import { cameraZoomOfWorldFromView } from './camera';
 import { editTiles, rotateTile, tools } from './core/constants';
 import { expandBoundRect } from './core/game-state-access';
@@ -15,7 +14,7 @@ import { getCanvasFromView, getFieldTiles, getWorldFromView, getWorldFromViewTil
 import { DynamicTile, Move, Tile, Tool } from './core/types';
 import { mapValues, max } from './core/util';
 import { dynamicTileOfGameState, tileOfGameState } from './core/board';
-import { Animation, Animator } from './core/animation-types';
+import { Animator, IfaceOnlyAnimation, Animation } from './animation-types';
 import { ViewData, WidgetPoint } from './view-data';
 import { animateGameMove } from './core/move';
 
@@ -70,7 +69,7 @@ function viewPortCorrection(x: number, numTiles: number, zoom: number): number {
  * Suppose the player is moving to `p_in_world`. Return some appropriate animations
  * for sufficiently recentering the player in the viewport.
  */
-export function animateViewPort(s: MainState, move: Move, p_in_world: Point | undefined): Animation[] {
+export function animateViewPort(s: MainState, move: Move, p_in_world: Point | undefined): IfaceOnlyAnimation[] {
   if (p_in_world === undefined)
     return [];
   const p_in_viewTiles = apply(inverse(getWorldFromViewTiles(s.iface)), p_in_world);
@@ -118,7 +117,7 @@ export function animator_for_move(s: MainState, move: Move): Animator {
   // be able to scroll to show them.
   const nextPos = animsGame.map(hasNextPos).find(x => x !== undefined);
   const animsViewport = animateViewPort(s, move, nextPos);
-  const dur = max([...animsGame.map(a => duration(a)), ...animsViewport.map(a => duration(a))]);
+  const dur = max([...animsGame.map(a => uiDuration(a)), ...animsViewport.map(a => uiDuration(a))]);
 
   const anims = [...animsGame, ...animsViewport];
 

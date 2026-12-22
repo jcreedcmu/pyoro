@@ -5,7 +5,7 @@ import { vscale } from './core/lib/point';
 import { compose, translate } from './lib/se2';
 import { IfaceState, MainState } from './state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
-import { Animation } from './core/animation-types';
+import { Animation } from './animation-types';
 import { CHANGE_ROOM_FADE_OUT, CHANGE_ROOM_FRAMES, CHANGE_ROOM_HOLD, DEATH_FADE_OUT, DEATH_FRAMES, DEATH_HOLD, duration } from './core/game-animation';
 
 /** A convenience type for two perspectives on time during an animation. */
@@ -17,7 +17,7 @@ export type Time = {
 };
 
 export function applyIfaceAnimation(a: Animation, state: MainState, frc: number | 'complete'): IfaceState {
-  const dur = duration(a);
+  const dur = uiDuration(a);
   const fr = frc == 'complete' ? dur : frc;
   const t = fr / dur;
 
@@ -92,5 +92,14 @@ export function applyIfaceAnimation(a: Animation, state: MainState, frc: number 
     case 'LateGenericMoveAnimation': {
       return iface;
     }
+  }
+}
+
+/** Duration in frames of any animation the UI presents. */
+export function uiDuration(a: Animation): number {
+  switch (a.t) {
+    case 'ViewPortAnimation': return 4;
+    case 'RecenterAnimation': return 4;
+    default: return duration(a);
   }
 }

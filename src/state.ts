@@ -5,7 +5,7 @@ import { SE2 } from './lib/se2';
 import { Dict } from './core/lib/types';
 import { DynamicTile, Move } from './core/types';
 import { KeyBindableAction, ExternalKeyBind, KeyBindableToolState } from './key-bindable';
-import { Animator } from './core/animation-types';
+import { Animator } from './animation-types';
 import { Effect } from './effect-types';
 import { ViewData } from './view-data';
 

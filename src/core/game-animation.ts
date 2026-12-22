@@ -5,7 +5,7 @@ import { vlerp, vplus, vscale, vsub } from './lib/point';
 import { itemTimeLimit } from './model-utils';
 import { GameState, getCurrentLevel, getCurrentLevelData, getOverlay, computeCombo } from './game-state';
 import { dynamicTileOfGameState, tileOfGameState } from './board';
-import { Animation } from './animation-types';
+import { GameAnimation } from './animation-types';
 
 export const DEATH_FADE_OUT = 2;
 export const DEATH_HOLD = 0;
@@ -29,7 +29,7 @@ function removeObstructions(state: GameState): GameState {
   return state;
 }
 
-export function applyGameAnimation(a: Animation, state: GameState, frc: number | 'complete'): GameState {
+export function applyGameAnimation(a: GameAnimation, state: GameState, frc: number | 'complete'): GameState {
   const dur = duration(a);
   const fr = frc == 'complete' ? dur : frc;
   const t = fr / dur;
@@ -57,7 +57,6 @@ export function applyGameAnimation(a: Animation, state: GameState, frc: number |
           s.player.posOffset = undefined;
         }
       });
-    case 'ViewPortAnimation': return state;
     case 'MeltAnimation':
       return produce(state, s => {
         putTileInDynamicLayer(getOverlay(s), a.pos, t > 0.5 ? emptyTile() : { t: 'broken_box' });
@@ -72,7 +71,6 @@ export function applyGameAnimation(a: Animation, state: GameState, frc: number |
         if (t > 0.5)
           s.lastSave = a.pos;
       });
-    case 'RecenterAnimation': return state;
     case 'ItemGetAnimation':
       const itl = itemTimeLimit(a.item);
       if (itl != undefined) {
@@ -153,14 +151,12 @@ export function applyGameAnimation(a: Animation, state: GameState, frc: number |
 
 
 // duration in frames
-export function duration(a: Animation): number {
+export function duration(a: GameAnimation): number {
   switch (a.t) {
     case 'PlayerAnimation': return 4;
-    case 'ViewPortAnimation': return 4;
     case 'MeltAnimation': return 2;
     case 'ResetAnimation': return DEATH_FRAMES;
     case 'SavePointChangeAnimation': return 2;
-    case 'RecenterAnimation': return 4;
     case 'ItemGetAnimation': return 2;
     case 'SpendCoinAnimation': return 1;
     case 'ButtonToggleAnimation': return 1;
@@ -173,7 +169,7 @@ export function duration(a: Animation): number {
   }
 }
 
-export function renderGameAnims(anims: Animation[], fr: number | 'complete', s: GameState): GameState {
+export function renderGameAnims(anims: GameAnimation[], fr: number | 'complete', s: GameState): GameState {
   anims.forEach(anim => {
     s = applyGameAnimation(anim, s, fr);
   });

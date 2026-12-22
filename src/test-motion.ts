@@ -1,6 +1,7 @@
 import { Facing, Move, PlayerSprite } from './core/types';
 import { animateMove } from './model';
 import { renderGameAnims } from './core/game-animation';
+import { isGameAnimation } from './animation-types';
 import { Point, vequal } from './core/lib/point';
 import { GameState, init_player } from './core/game-state';
 import { getVerticalImpetus } from './player-accessors';
@@ -44,7 +45,7 @@ export function motionTestLength(test: MotionTest): number {
 }
 
 export function executeMove(s: GameState, move: Move): GameState {
-  return renderGameAnims(animateMove(s, move), 'complete', s);
+  return renderGameAnims(animateMove(s, move).filter(isGameAnimation), 'complete', s);
 }
 
 function motionTestAssertion(state: GameState, assertion: MotionTestAssertion): boolean {

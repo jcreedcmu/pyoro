@@ -10,6 +10,7 @@ import { Rect } from './core/lib/types';
 import { DEBUG } from './debug';
 import { renderIfaceAnims, show_empty_tile_override, tileOfState } from './model';
 import { renderGameAnims } from './core/game-animation';
+import { isGameAnimation } from './animation-types';
 import { IfaceState, MainState } from './state';
 import { Combo, GameState, getBoundRect, getCurrentLevel, getCurrentLevelData } from './core/game-state';
 import { getTestState } from './test-state';
@@ -496,7 +497,7 @@ export function drawView(fv: FView, state: MainState): void {
         settings: state.settings,
         nonVisibleState: state.nonVisibleState,
         iface: renderIfaceAnims(ams.animator.anims, ams.frame, state),
-        game: renderGameAnims(ams.animator.anims, ams.frame, state.game),
+        game: renderGameAnims(ams.animator.anims.filter(isGameAnimation), ams.frame, state.game),
         anim: state.anim, // Hmm, it's not 100% clear to me why I need this to be non-null
         effects: [],
         modals: {},
