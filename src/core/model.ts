@@ -2,7 +2,7 @@ import { produce } from 'immer';
 import { applyGameAnimation, applyIfaceAnimation, duration } from './animation';
 import { cameraZoomOfWorldFromView } from './camera';
 import { COMBO_THRESHOLD, editTiles, NUM_TILES, PLAYER_WEIGHT, rotateTile, tools } from './constants';
-import { expandBoundRect, isInterfaceOnlyMove, setWorldFromView } from './game-state-access';
+import { expandBoundRect, setWorldFromView } from './game-state-access';
 import { DynamicLayer, dynamicOfTile, emptyTile, isEmptyTile, pointMapEntries, putDynamicTile, removeDynamicTile, tileEq } from './layer';
 import { LevelData } from './level';
 import { Point, vadd, vm2, vplus, vsub } from './lib/point';
@@ -131,61 +131,46 @@ function getForceType(state: GameState, pos: Point): ForceType {
 
 
 /**
- * This is the heart of computing what a move does.
+ * Compute what a move does.
  * @param state The state before the move
  * @param move The player's move
  * @returns A list of {@link Animation}s that result from the move.
  *
- * The returned list is the complete description of the move's effect
- * on the game state: applying it in order yields the next state.
- * Every move that isn't interface-only is wrapped in
- * `EarlyGenericMoveAnimation`, which adjusts oxygen and item timers
- * before the player moves, and `LateGenericMoveAnimation`, whose
- * obstruction removal reads the player's new position.
+ * The returned animations describe of the move's effect on the game
+ * state. Applying each animation in order yields the next state.
+ * The animations may, however, be presented to the user concurrently.
  *
- * The animations are rendered concurrently.
  * FUTURE: Maybe allow a DAG of animations related by causal
  * dependency. tom7 suggested this based on experience with Escape.
  */
 export function animateMove(state: GameState, move: Move): Animation[] {
-  const anims = animateSpecificMove(state, move);
-  if (isInterfaceOnlyMove(move))
-    return anims;
+  // A *physics move* is a move that results in a normal tick of game
+  // physics. Here we dispense with some *non*-physics moves.
+  if (move == 'reset' || state.player.dead)
+    return [{ t: 'ResetAnimation' }];
+  if (move == 'recenter')
+    return [{ t: 'RecenterAnimation' }];
+  // If our move results in passage through a door, that isn't a physics move.
+  const doorPassAnim = getDoorPassAnim(state, move);
+  if (doorPassAnim != undefined)
+    return doorPassAnim;
+  return animatePhysicsMoveWrapped(state, move);
+}
+
+function animatePhysicsMoveWrapped(state: GameState, move: MotiveMove): Animation[] {
   return [
     { t: 'EarlyGenericMoveAnimation' },
-    ...anims,
+    ...animatePhysicsMove(state, move),
     { t: 'LateGenericMoveAnimation' },
   ];
 }
 
-/**
- * The animations specific to this move, without the generic move
- * animations that {@link animateMove} adds.
- */
-function animateSpecificMove(state: GameState, move: Move): Animation[] {
+
+function animatePhysicsMove(state: GameState, move: MotiveMove): Animation[] {
   const forcedBlocks: ForcedBlock[] = []
   const anims: Animation[] = [];
 
   const player = state.player;
-
-  // If our move is a manual reset, or a forced reset because we died
-  // on the last move, that should take precedence over other move
-  // logic below.
-  if (player.dead || move == 'reset') {
-    return [{ t: 'ResetAnimation' }];
-  }
-
-  // If our move is to recenter the view on the player's position,
-  // that should take precedence over other move logic below.
-  if (move == 'recenter') {
-    return [{ t: 'RecenterAnimation' }];
-  }
-
-  // If our move results in passage through a door, that should take
-  // precedence over other move logic below.
-  const doorPassAnim = getDoorPassAnim(state, move);
-  if (doorPassAnim != undefined)
-    return doorPassAnim;
 
   /* The position below our feet before movement */
   const belowBefore = vplus(player.pos, { x: 0, y: 1 });

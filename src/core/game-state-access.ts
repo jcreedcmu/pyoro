@@ -7,7 +7,7 @@ import { SE2 } from './lib/se2';
 import { isUnbreathable, itemTimeLimit } from './model-utils';
 import { IfaceState, MainState } from './state';
 import { GameState, getBoundRect, getCurrentLevelData, init_player } from './game-state';
-import { Item, Move } from './types';
+import { Item } from './types';
 import { boundBrect, pointInBrect } from './util';
 import { tileOfGameState } from './board';
 
@@ -183,17 +183,4 @@ export function cropLevel(state: GameState): GameState {
   return produce(state, s => {
     s.levels[state.currentLevel].boundRect = newRect;
   });
-}
-
-export function isInterfaceOnlyMove(move: Move) {
-  switch (move) {
-    case 'reset': return true;
-    case 'recenter': return true;
-    case 'up': return false;
-    case 'down': return false;
-    case 'left': return false;
-    case 'right': return false;
-    case 'up-left': return false;
-    case 'up-right': return false;
-  }
 }
