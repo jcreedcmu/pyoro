@@ -395,7 +395,12 @@ export function MainComp(props: { state: MainState, assets: Assets, dispatch: Di
         {showControlPad
           ? undefined
           : <div className="settings-button" style={settingsButtonStyle}
-            onPointerDown={() => { dispatch({ t: 'openSettings' }); }}>
+            onPointerDown={e => {
+              // Otherwise the press goes on to start a text selection
+              // in the settings screen that replaces the game.
+              e.preventDefault();
+              dispatch({ t: 'openSettings' });
+            }}>
             <img src={assets.gearUrl} width="48px" />
           </div>}
       </div>
