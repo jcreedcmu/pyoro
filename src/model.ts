@@ -17,7 +17,7 @@ import { mapValues, max } from './core/util';
 import { dynamicTileOfGameState, tileOfGameState } from './core/board';
 import { Animation, Animator } from './core/animation-types';
 import { ViewData, WidgetPoint } from './view-data';
-import { animateMove } from './core/move';
+import { animateGameMove } from './core/move';
 
 export function tileOfState(s: MainState, p: Point, viewIntent?: boolean): Tile {
   return tileOfGameState(s.game, p, viewIntent);
@@ -99,8 +99,23 @@ export function renderIfaceAnims(anims: Animation[], fr: number | 'complete', s:
   return s.iface;
 }
 
+/**
+ * Compute what a move does, including interface operations.
+ */
+export function animateMove(state: GameState, move: Move): Animation[] {
+  if (move == 'reset' || state.player.dead)
+    return [{ t: 'ResetAnimation' }];
+  if (move == 'recenter')
+    return [{ t: 'RecenterAnimation' }];
+  return animateGameMove(state, move);
+}
+
 export function animator_for_move(s: MainState, move: Move): Animator {
   const animsGame = animateMove(s.game, move);
+  // XXX: why are we getting only one nextpos? I observe that ItemGet and SavePointChange animations
+  // also have nextPos fields. I assume the reasoning here is that we want to ensure certain salient
+  // changes are visible, but if there are multiple such changes and they are too far apart, we might not
+  // be able to scroll to show them.
   const nextPos = animsGame.map(hasNextPos).find(x => x !== undefined);
   const animsViewport = animateViewPort(s, move, nextPos);
   const dur = max([...animsGame.map(a => duration(a)), ...animsViewport.map(a => duration(a))]);

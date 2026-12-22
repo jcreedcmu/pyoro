@@ -100,26 +100,22 @@ function getForceType(state: GameState, pos: Point): ForceType {
 }
 
 /**
- * Compute what a move does.
+ * Compute what a motive move by a living player does.
  * @param state The state before the move
  * @param move The player's move
  * @returns A list of {@link Animation}s that result from the move.
  *
- * The returned animations describe of the move's effect on the game
+ * The returned animations describe the move's effect on the game
  * state. Applying each animation in order yields the next state.
  * The animations may, however, be presented to the user concurrently.
  *
  * FUTURE: Maybe allow a DAG of animations related by causal
  * dependency. tom7 suggested this based on experience with Escape.
  */
-export function animateMove(state: GameState, move: Move): Animation[] {
+export function animateGameMove(state: GameState, move: MotiveMove): Animation[] {
   // A *physics move* is a move that results in a normal tick of game
-  // physics. Here we dispense with some *non*-physics moves.
-  if (move == 'reset' || state.player.dead)
-    return [{ t: 'ResetAnimation' }];
-  if (move == 'recenter')
-    return [{ t: 'RecenterAnimation' }];
-  // If our move results in passage through a door, that isn't a physics move.
+  // physics. If our move results in passage through a door, that
+  // isn't a physics move.
   const doorPassAnim = getDoorPassAnim(state, move);
   if (doorPassAnim != undefined)
     return doorPassAnim;

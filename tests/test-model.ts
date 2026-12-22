@@ -1,7 +1,6 @@
 import { FULL_IMPETUS } from '../src/core/constants';
 import { boxTile, dynamicOfTile, emptyTile, mapPointMap, PointMap } from '../src/core/layer';
 import { _putTileInGameStateInitOverlay, getAllLevels } from '../src/model';
-import { animateMove } from '../src/core/move';
 import { renderGameAnims } from '../src/core/game-animation';
 import { executeMove, motionTestPasses, motionTestSuite, testInitialGameState } from '../src/test-motion';
 import { GameState, init_player } from '../src/core/game-state';
