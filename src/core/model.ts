@@ -1,5 +1,6 @@
 import { produce } from 'immer';
-import { applyGameAnimation, applyIfaceAnimation, duration } from './animation';
+import { applyIfaceAnimation } from './animation';
+import { applyGameAnimation, duration } from './game-animation';
 import { cameraZoomOfWorldFromView } from './camera';
 import { COMBO_THRESHOLD, editTiles, NUM_TILES, PLAYER_WEIGHT, rotateTile, tools } from './constants';
 import { expandBoundRect } from './game-state-access';
