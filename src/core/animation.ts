@@ -1,6 +1,7 @@
 import { produce } from 'immer';
 import { NUM_TILES, TILE_SIZE } from './constants';
-import { deleteMobile, resetRoom, setCurrentLevel, setMobileById, setWorldFromView, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
+import { deleteMobile, resetRoom, setCurrentLevel, setMobileById, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
+import { setWorldFromView } from './main-state-access';
 import { emptyTile, putDynamicTile, putTileInDynamicLayer, tileEq } from './layer';
 import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from './camera';
 import { vlerp, vplus, vscale, vsub } from './lib/point';

@@ -3,9 +3,7 @@ import { EntityState, MobileId } from './entity';
 import { DynamicLayer, isEmptyTile, pointMapEntries, putDynamicTile } from './layer';
 import { emptyLevelData, mkLevel } from './level';
 import { Point } from './lib/point';
-import { SE2 } from './lib/se2';
 import { isUnbreathable, itemTimeLimit } from './model-utils';
-import { IfaceState, MainState } from './state';
 import { GameState, getBoundRect, getCurrentLevelData, init_player } from './game-state';
 import { Item } from './types';
 import { boundBrect, pointInBrect } from './util';
@@ -40,18 +38,6 @@ export function expandBoundRect(state: GameState, p: Point): void {
   }
 }
 
-export function isToolbarActive(state: MainState): boolean {
-  return state.iface.toolState.t != 'play_tool';
-}
-
-export function getMouseCache(state: MainState): Point | undefined {
-  return state.nonVisibleState.mouseCache;
-}
-
-export function setMouseCache(state: MainState, p: Point | undefined): void {
-  state.nonVisibleState.mouseCache = p;
-}
-
 /**
  * Resets the current room's state. This can be somewhat subtle,
  * since if there's elements that have changed that we want to
@@ -72,12 +58,6 @@ export function resetRoom(state: GameState): GameState {
     s.currentLevelState = newLevelState;
     s.player = newPlayer;
     s.time = 0;
-  });
-}
-
-export function setWorldFromView(state: IfaceState, world_from_view: SE2): IfaceState {
-  return produce(state, s => {
-    s.world_from_view = world_from_view;
   });
 }
 

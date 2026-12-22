@@ -1,6 +1,6 @@
 import { produce } from 'immer';
 import { COMBO_THRESHOLD, editTiles, guiData, NUM_INVENTORY_ITEMS, NUM_TILES, rotateTile, SCALE, TILE_SIZE, tools } from './core/constants';
-import { isToolbarActive } from './core/game-state-access';
+import { isToolbarActive } from './core/main-state-access';
 import { emptyTile, getItem, PointMap, putItem } from './core/layer';
 import { fillRect, fillText, pathRect, strokeRect } from './lib/dutil';
 import { int, Point, vdiag, vint, vm, vm2, vplus, vscale, vsub } from './core/lib/point';
