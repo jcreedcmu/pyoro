@@ -8,17 +8,17 @@ export type IfaceOnlyAnimation =
   ;
 
 /**
- * A change of the level being played. The UI produces one when core
- * reports an `ExitLevelAnimation`.
+ * Completion of the level being played, which fades out and leaves
+ * for the level select. The UI produces one when core reports an
+ * `ExitLevelAnimation`.
  */
-export type ChangeLevelAnimation =
-  { t: 'ChangeLevelAnimation', newLevel: string, newPosition: Point };
+export type CompleteLevelAnimation = { t: 'CompleteLevelAnimation' };
 
 /** Any animation the UI presents. */
-export type Animation = GameAnimation | IfaceOnlyAnimation | ChangeLevelAnimation;
+export type Animation = GameAnimation | IfaceOnlyAnimation | CompleteLevelAnimation;
 
 export function isGameAnimation(a: Animation): a is GameAnimation {
-  return a.t != 'ViewPortAnimation' && a.t != 'RecenterAnimation' && a.t != 'ChangeLevelAnimation';
+  return a.t != 'ViewPortAnimation' && a.t != 'RecenterAnimation' && a.t != 'CompleteLevelAnimation';
 }
 
 /**

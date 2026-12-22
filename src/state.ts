@@ -64,6 +64,11 @@ export type MainState = {
   levels: Record<string, LevelData>,
   /** The name of the level being played. */
   currentLevel: string,
+  /**
+   * Set when the level has just been completed; the app then leaves
+   * for the level select.
+   */
+  levelCompleted: boolean,
   iface: IfaceState,
   anim: AnimState | null,
   effects: Effect[],
@@ -106,13 +111,13 @@ export type State =
   | { t: 'main', state: MainState }
   | { t: 'settings', prev: MainState, settingsState: SettingsState }
   | { t: 'title' }
+  | { t: 'levelSelect', main: MainState }
   ;
 
 
 // In the interface, not in the model
 export type TimedTileFields = { phase: string, on_for: string, off_for: string };
 export type ButtonedTileFields = { x: string, y: string };
-export type DoorTileFields = { destinationLevel: string };
 
 /**
  * The type of fields in panel state
@@ -120,14 +125,12 @@ export type DoorTileFields = { destinationLevel: string };
 export type PanelStateFieldTypes =
   { [P in keyof TimedTileFields]: { t: 'setPanelStateField', key: P, value: TimedTileFields[P] } }
   & { [P in keyof ButtonedTileFields]: { t: 'setPanelStateField', key: P, value: ButtonedTileFields[P] } }
-  & { [P in keyof DoorTileFields]: { t: 'setPanelStateField', key: P, value: DoorTileFields[P] } }
   ;
 
 export type ModifyPanelState =
   | { t: 'none' }
   | { t: 'timed' } & TimedTileFields
   | { t: 'buttoned' } & ButtonedTileFields
-  | { t: 'door' } & DoorTileFields
   ;
 
 export type TestToolState = {

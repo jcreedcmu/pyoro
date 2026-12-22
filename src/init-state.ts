@@ -33,6 +33,7 @@ export const initMainState: MainState = {
   settings: initSettingsState,
   levels: allLevels,
   currentLevel: 'start',
+  levelCompleted: false,
   game: {
     player: { ...init_player, pos: allLevels.start.playerStart },
     level: mkLevel(allLevels.start),

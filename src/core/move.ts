@@ -62,7 +62,7 @@ function forceBlock(s: GameState, pos: Point, tile: Tile): GameAnimation[] {
 function getDoorPassAnim(s: GameState, move: MotiveMove): GameAnimation[] | undefined {
   const tileAt = tileOfGameState(s, s.player.pos);
   if (move == 'down' && tileAt.t == 'door')
-    return [{ t: 'ExitLevelAnimation', destinationLevel: tileAt.destinationLevel }];
+    return [{ t: 'ExitLevelAnimation' }];
   else
     return undefined;
 }

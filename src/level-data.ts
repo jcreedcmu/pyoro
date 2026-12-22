@@ -134,12 +134,10 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "3,0": {
-          "t": "door",
-          "destinationLevel": "prev_start"
+          "t": "door"
         },
         "-3,0": {
-          "t": "door",
-          "destinationLevel": "pool"
+          "t": "door"
         }
       }
     },
@@ -1255,16 +1253,13 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "-1,-2": {
-          "t": "door",
-          "destinationLevel": "boxes"
+          "t": "door"
         },
         "3,-2": {
-          "t": "door",
-          "destinationLevel": "boxes2"
+          "t": "door"
         },
         "-9,5": {
-          "t": "door",
-          "destinationLevel": "sideblock"
+          "t": "door"
         },
         "-18,21": {
           "t": "static",
@@ -1625,8 +1620,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "-16,9": {
-          "t": "door",
-          "destinationLevel": "button-hack"
+          "t": "door"
         },
         "0,-6": {
           "t": "static",
@@ -2026,12 +2020,10 @@ export const allLevels: Record<string, LevelData> = {
           "direction": "left"
         },
         "-8,-7": {
-          "t": "door",
-          "destinationLevel": "start"
+          "t": "door"
         },
         "-5,-7": {
-          "t": "door",
-          "destinationLevel": "pile_of_boxes"
+          "t": "door"
         }
       }
     },
@@ -2460,8 +2452,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "-1,0": {
-          "t": "door",
-          "destinationLevel": "prev_start"
+          "t": "door"
         },
         "5,-1": {
           "t": "static",
@@ -2501,8 +2492,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "0,0": {
-          "t": "door",
-          "destinationLevel": "prev_start"
+          "t": "door"
         },
         "5,-3": {
           "t": "static",
@@ -2955,8 +2945,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "16,-6": {
-          "t": "door",
-          "destinationLevel": "boxes3"
+          "t": "door"
         },
         "13,-7": {
           "t": "static",
@@ -3372,8 +3361,7 @@ export const allLevels: Record<string, LevelData> = {
           "bus": "red"
         },
         "10,-5": {
-          "t": "door",
-          "destinationLevel": "prev_start"
+          "t": "door"
         },
         "10,-4": {
           "t": "static",
@@ -3506,8 +3494,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "-3,0": {
-          "t": "door",
-          "destinationLevel": "boxes2"
+          "t": "door"
         },
         "0,-1": {
           "t": "bus_button",
@@ -4128,8 +4115,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "0,0": {
-          "t": "door",
-          "destinationLevel": "prev_start"
+          "t": "door"
         },
         "3,-1": {
           "t": "static",
@@ -4665,8 +4651,7 @@ export const allLevels: Record<string, LevelData> = {
     "initOverlay": {
       "tiles": {
         "0,0": {
-          "t": "door",
-          "destinationLevel": "start"
+          "t": "door"
         },
         "0,1": {
           "t": "static",
@@ -4904,8 +4889,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "-9,0": {
-          "t": "door",
-          "destinationLevel": "pool2"
+          "t": "door"
         },
         "-8,2": {
           "t": "static",
@@ -4945,8 +4929,7 @@ export const allLevels: Record<string, LevelData> = {
     "initOverlay": {
       "tiles": {
         "0,0": {
-          "t": "door",
-          "destinationLevel": "pool"
+          "t": "door"
         },
         "-1,1": {
           "t": "static",
@@ -5296,8 +5279,7 @@ export const allLevels: Record<string, LevelData> = {
           }
         },
         "-3,0": {
-          "t": "door",
-          "destinationLevel": "prev_start"
+          "t": "door"
         },
         "-2,1": {
           "t": "static",

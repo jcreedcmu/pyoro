@@ -4,7 +4,7 @@ import { Dispatch } from './action';
 import { DragHandler } from './drag-handler';
 import { keyFromCode } from './key';
 import { logger } from './debug';
-import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields, ToolState } from './state';
+import { ButtonedTileFields, MainState, TimedTileFields, ToolState } from './state';
 import { renderTestTools } from './test-tools';
 import { CanvasInfo, useCanvas } from './use-canvas';
 import { Assets } from './assets';
@@ -68,16 +68,6 @@ function renderButtonedBlockEditor(ttf: ButtonedTileFields, dispatch: Dispatch):
   </span>;
 }
 
-function renderDoorEditor(ttf: DoorTileFields, dispatch: Dispatch): JSX.Element {
-  return <span>
-    <label>
-      Destination <input type="text" value={ttf.destinationLevel}
-        onChange={e => dispatch({ t: 'setPanelStateField', key: 'destinationLevel', value: e.target.value })} />
-    </label><br />
-    <button onClick={e => dispatch({ t: 'saveModifyPanel' })}>Apply</button>
-  </span>;
-}
-
 function renderModifyPanel(state: MainState, dispatch: Dispatch): JSX.Element | null {
   const toolState = state.iface.toolState;
   if (toolState.t == 'modify_tool' && toolState.modifyCell !== null) {
@@ -96,9 +86,6 @@ function renderModifyPanel(state: MainState, dispatch: Dispatch): JSX.Element | 
     }
     else if (ps.t == 'buttoned') {
       content = renderButtonedBlockEditor(ps, dispatch);
-    }
-    else if (ps.t == 'door') {
-      content = renderDoorEditor(ps, dispatch);
     }
     return <div style={style}>{content}</div>;
   }

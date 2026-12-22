@@ -70,7 +70,7 @@ function resolveDynamicTile(
         return is_button_on ? boxTile() : emptyTile();
       }
     }
-    case 'door': return { t: 'door', destinationLevel: tile.destinationLevel };
+    case 'door': return { t: 'door' };
     case 'motion':
       const motion = vsub(trc.playerPos, trc.playerPrevPos);
       const noPlayer = !vequal(trc.playerPos, tilePos);

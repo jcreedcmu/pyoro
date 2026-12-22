@@ -44,7 +44,7 @@ export const editTiles: Tile[][] = [
     { t: 'bus_block', bus: 'red', on: true },
     { t: 'bus_block', bus: 'green', on: true },
     { t: 'bus_block', bus: 'blue', on: true },
-    { t: 'door', destinationLevel: 'start' },
+    { t: 'door' },
     { t: 'motion_block', direction: 'up', on: true },
     { t: 'motion_block', direction: 'down', on: true },
     { t: 'motion_block', direction: 'left', on: true },

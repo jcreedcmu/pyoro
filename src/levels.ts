@@ -1,11 +1,14 @@
 import { produce } from 'immer';
 import { enterLevel } from './core/game-state-access';
 import { GameState, getBoundRect } from './core/game-state';
-import { isEmptyTile, pointMapEntries, putDynamicTile } from './core/layer';
+import { isEmptyTile, pointMapEntries } from './core/layer';
 import { emptyLevelData, LevelData, mkLevel } from './core/level';
 import { Point } from './core/lib/point';
 import { boundBrect, pointInBrect } from './core/util';
 import { MainState } from './state';
+import { cameraZoomOfWorldFromView, centeredWorldFromView } from './camera';
+import { setWorldFromView } from './main-state-access';
+import { getFieldTiles, getWorldFromView } from './transforms';
 
 /**
  * All levels, with the level being played taken from the game state,
@@ -21,40 +24,34 @@ export function levelDataOf(s: MainState, name: string): LevelData {
 }
 
 /**
- * Change which level is being played, placing the player at `pos`.
- * Creates the level if it doesn't exist.
+ * Change which level is being played, placing the player at the
+ * level's start position. Creates the level if it doesn't exist.
  */
-export function changeLevel(s: MainState, name: string, pos: Point): MainState {
+export function setCurrentLevel(s: MainState, name: string): MainState {
   const levelData = levelDataOf(s, name);
   const levels = { ...allLevelsOf(s), [name]: levelData };
   return produce(s, s => {
     s.levels = levels;
     s.currentLevel = name;
-    s.game = enterLevel(s.game, levelData, pos);
+    s.game = enterLevel(s.game, levelData, levelData.playerStart);
   });
 }
 
 /**
- * Change which level is being played, placing the player at the
- * level's start position.
+ * Start playing a level chosen from the level select: enter it, clear
+ * the fade from completing the previous level, and center the view on
+ * the player.
  */
-export function setCurrentLevel(s: MainState, name: string): MainState {
-  return changeLevel(s, name, levelDataOf(s, name).playerStart);
-}
-
-/**
- * Where a player coming from the current level through a door arrives
- * in level `newLevel`: the door there that leads back.
- */
-export function findReciprocalDoor(s: MainState, newLevel: string): Point {
-  const destTiles = pointMapEntries(levelDataOf(s, newLevel).initOverlay);
-  const reciprocalDoor = destTiles.find(({ value }) =>
-    value.t == 'door' && value.destinationLevel == s.currentLevel);
-  if (reciprocalDoor == undefined) {
-    console.error(`couldn't find reciprocal door`);
-    return { x: 0, y: 0 };
-  }
-  return reciprocalDoor.loc;
+export function startLevel(s: MainState, name: string): MainState {
+  s = setCurrentLevel(s, name);
+  const iface = s.iface;
+  const zoom = cameraZoomOfWorldFromView(getWorldFromView(iface));
+  const world_from_view = centeredWorldFromView(s.game.player.pos, zoom, getFieldTiles(iface.vd));
+  return produce(s, s => {
+    s.iface = setWorldFromView(iface, world_from_view);
+    s.iface.blackout = 0;
+    s.anim = null;
+  });
 }
 
 /**
@@ -75,15 +72,6 @@ export function renameLevel(s: MainState, src: string, dst: string): MainState {
   if (src == dst) return s;
 
   const levels = produce(allLevelsOf(s), levels => {
-    // rewrite all doors that lead to src
-    for (const ld of Object.values(levels)) {
-      for (const e of pointMapEntries(ld.initOverlay)) {
-        if (e.value.t == 'door' && e.value.destinationLevel == src) {
-          putDynamicTile(ld.initOverlay, e.loc, { t: 'door', destinationLevel: dst });
-        }
-      }
-    }
-    // swing entire level over to new name
     levels[dst] = levels[src];
     delete levels[src];
   });

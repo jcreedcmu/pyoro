@@ -2,7 +2,7 @@ import { produce } from 'immer';
 import { Action } from './action';
 import { editTiles } from './constants';
 import { clampCamera } from './camera';
-import { changeLevel, cropLevel, renameLevel, setCurrentLevel } from './levels';
+import { cropLevel, renameLevel, setCurrentLevel } from './levels';
 import { getMouseCache, setMouseCache } from './main-state-access';
 import { putDynamicTile, weakTileEq } from './core/layer';
 import { logger } from './debug';
@@ -106,22 +106,18 @@ function reduceMove(s: MainState, move: Move): MainState {
 }
 
 function resolveAllAnimations(s: MainState, anims: Animation[]): MainState {
-  let resolved: MainState = {
+  return {
     settings: s.settings,
     nonVisibleState: s.nonVisibleState,
     iface: renderIfaceAnims(anims, 'complete', s),
     game: renderGameAnims(anims.filter(isGameAnimation), s.game),
     levels: s.levels,
     currentLevel: s.currentLevel,
+    levelCompleted: anims.some(a => a.t == 'CompleteLevelAnimation'),
     anim: null,
     effects: [],
     modals: s.modals,
   };
-  for (const a of anims) {
-    if (a.t == 'ChangeLevelAnimation')
-      resolved = changeLevel(resolved, a.newLevel, a.newPosition);
-  }
-  return resolved;
 }
 
 export function reduceMain(s: MainState, a: Action): MainState {
@@ -219,9 +215,6 @@ export function reduceMain(s: MainState, a: Action): MainState {
         if (s.iface.toolState.panelState.t == 'buttoned') {
           (s.iface.toolState.panelState as any)[a.key] = a.value; // FIXME
         }
-        if (s.iface.toolState.panelState.t == 'door') {
-          (s.iface.toolState.panelState as any)[a.key] = a.value; // FIXME
-        }
       }
     });
     case 'saveModifyPanel': return produce(s, s => {
@@ -246,13 +239,6 @@ export function reduceMain(s: MainState, a: Action): MainState {
           };
           putDynamicTile(getInitOverlay(s.game), ts.modifyCell, ct);
         }
-        else if (ts.panelState.t == 'door') {
-          const ct: DynamicTile = {
-            t: 'door',
-            destinationLevel: ts.panelState.destinationLevel,
-          };
-          putDynamicTile(getInitOverlay(s.game), ts.modifyCell, ct);
-        }
       }
     });
     case 'setCurrentLevel':
@@ -270,6 +256,8 @@ export function reduceMain(s: MainState, a: Action): MainState {
       });
     }
     case 'startGame':
+      throw new Error(`action/state mismatch`);
+    case 'selectLevel':
       throw new Error(`action/state mismatch`);
     case 'settingsAction':
       throw new Error(`action/state mismatch`);

@@ -1,7 +1,7 @@
 import { Setter } from "./optic";
 import { Point } from "./core/lib/point";
 import { SE2 } from "./lib/se2";
-import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields, ToolState, PanelStateFieldTypes, SettingsAction } from "./state";
+import { ButtonedTileFields, MainState, TimedTileFields, ToolState, PanelStateFieldTypes, SettingsAction } from "./state";
 import * as testTools from './test-tools';
 import { KeyBindableAction } from "./key-bindable";
 import { ViewData } from "./view-data";
@@ -21,7 +21,6 @@ export type Action =
   | { t: 'nextFrame' }
   | PanelStateFieldTypes[keyof TimedTileFields]
   | PanelStateFieldTypes[keyof ButtonedTileFields]
-  | PanelStateFieldTypes[keyof DoorTileFields]
   | { t: 'saveModifyPanel' }
   | { t: 'setCurrentLevel', name: string }
   | { t: 'setField', setter: Setter<MainState> }
@@ -34,5 +33,6 @@ export type Action =
   | { t: 'doRename', src: string, dst: string }
   | { t: 'cropLevel' }
   | { t: 'startGame' }
+  | { t: 'selectLevel', name: string }
   | KeyBindableAction
   ;

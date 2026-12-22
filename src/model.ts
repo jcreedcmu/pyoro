@@ -2,7 +2,7 @@ import { produce } from 'immer';
 import { applyIfaceAnimation, uiDuration } from './animation';
 import { cameraZoomOfWorldFromView } from './camera';
 import { editTiles, rotateTile, tools } from './constants';
-import { expandBoundRect, findReciprocalDoor } from './levels';
+import { expandBoundRect } from './levels';
 import { setWorldFromView } from './main-state-access';
 import { DynamicLayer, dynamicOfTile, emptyTile, isEmptyTile, putDynamicTile, removeDynamicTile } from './core/layer';
 import { LevelData } from './core/level';
@@ -15,7 +15,7 @@ import { DynamicTile, Tile } from './core/types';
 import { Move, Tool } from './types';
 import { mapValues, max } from './core/util';
 import { dynamicTileOfGameState, tileOfGameState } from './core/board';
-import { Animator, IfaceOnlyAnimation, Animation, ChangeLevelAnimation } from './animation-types';
+import { Animator, IfaceOnlyAnimation, Animation, CompleteLevelAnimation } from './animation-types';
 import { ViewData, WidgetPoint } from './view-data';
 import { animateGameMove } from './core/move';
 
@@ -110,14 +110,11 @@ export function animateMove(state: GameState, move: Move): Animation[] {
   return animateGameMove(state, move);
 }
 
-/**
- * When core reports that the player exits the level, the change to
- * the level the door leads to.
- */
-function animateLevelChange(s: MainState, anims: Animation[]): ChangeLevelAnimation[] {
-  return anims.flatMap(a => a.t == 'ExitLevelAnimation'
-    ? [{ t: 'ChangeLevelAnimation', newLevel: a.destinationLevel, newPosition: findReciprocalDoor(s, a.destinationLevel) }]
-    : []);
+/** When core reports that the player exits the level, its completion. */
+function animateLevelComplete(anims: Animation[]): CompleteLevelAnimation[] {
+  return anims.some(a => a.t == 'ExitLevelAnimation')
+    ? [{ t: 'CompleteLevelAnimation' }]
+    : [];
 }
 
 export function animator_for_move(s: MainState, move: Move): Animator {
@@ -128,7 +125,7 @@ export function animator_for_move(s: MainState, move: Move): Animator {
   // be able to scroll to show them.
   const nextPos = animsGame.map(hasNextPos).find(x => x !== undefined);
   const animsViewport = animateViewPort(s, move, nextPos);
-  const animsLevel = animateLevelChange(s, animsGame);
+  const animsLevel = animateLevelComplete(animsGame);
 
   const anims = [...animsGame, ...animsViewport, ...animsLevel];
   const dur = max(anims.map(a => uiDuration(a)));
@@ -165,7 +162,7 @@ function defaultDynamicTileToPut(tile: Tile): DynamicTile {
     case 'buttoned_wall': return { t: 'buttoned', button_source: { x: -1, y: 0 } }; // FIXME, this is a default for testing before I can edit
     case 'bus_block': return { t: 'bus_block', bus: tile.bus, invert: false };
     case 'bus_button': return { t: 'bus_button', bus: tile.bus };
-    case 'door': return { t: 'door', destinationLevel: tile.destinationLevel };
+    case 'door': return { t: 'door' };
     case 'motion_block': return { t: 'motion', direction: tile.direction };
     default: return dynamicOfTile(tile);
   }
@@ -205,10 +202,7 @@ export function modifyPanelStateForTile(s: MainState, worldPoint: Point): Modify
       x: ct.button_source.x + '',
       y: ct.button_source.y + '',
     }
-    case 'door': return {
-      t: 'door',
-      destinationLevel: ct.destinationLevel,
-    }
+    case 'door': return { t: 'none' };
   }
 }
 

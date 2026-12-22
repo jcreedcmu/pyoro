@@ -83,8 +83,8 @@ export function adjustOxygen(state: GameState): GameState {
 }
 
 /**
- * Enter a level, placing the player at `pos`. The player keeps their
- * inventory and everything else about their state.
+ * Enter a level, placing the player at `pos`. The inventory starts
+ * empty; the player otherwise keeps their state.
  */
 export function enterLevel(state: GameState, levelData: LevelData, pos: Point): GameState {
   const level = mkLevel(levelData);
@@ -94,5 +94,6 @@ export function enterLevel(state: GameState, levelData: LevelData, pos: Point): 
     s.player.pos = pos;
     s.player.combo = undefined;
     s.lastSave = pos;
+    s.inventory = {};
   });
 }

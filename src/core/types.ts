@@ -28,10 +28,10 @@ export type BusControlledDynamicTile =
   ;
 
 /**
- * A tile that links to another level
+ * A tile that completes the level when the player goes through it
  */
 export type DoorDynamicTile =
-  | { t: 'door', destinationLevel: string }
+  | { t: 'door' }
   ;
 
 export type BlockMotion = 'up' | 'down' | 'left' | 'right';
@@ -92,7 +92,7 @@ export type Tile =
   | { t: 'bus_block', bus: Bus, on: boolean }
   | { t: 'bus_button', bus: Bus, on: boolean }
   | { t: 'motion_block', direction: BlockMotion, on: boolean }
-  | { t: 'door', destinationLevel: string }
+  | { t: 'door' }
   | { t: 'side_breakable' }
   | { t: 'wood_box' }
   | { t: 'metal_box' }

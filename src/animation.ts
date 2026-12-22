@@ -5,11 +5,10 @@ import { vlerp, vscale } from './core/lib/point';
 import { compose, translate } from './lib/se2';
 import { IfaceState, MainState } from './state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
-import { Animation, isGameAnimation } from './animation-types';
+import { Animation } from './animation-types';
 import { GameAnimation } from './core/animation-types';
 import { applyGameAnimation } from './core/game-animation';
-import { enterLevel, setMobileById } from './core/game-state-access';
-import { levelDataOf } from './levels';
+import { setMobileById } from './core/game-state-access';
 import { GameState, getMobileById, getOverlay } from './core/game-state';
 import { putTileInDynamicLayer } from './core/layer';
 
@@ -20,10 +19,9 @@ const DEATH_HOLD = 0;
 const DEATH_FADE_IN = 2;
 const DEATH_FRAMES = DEATH_FADE_OUT + DEATH_HOLD + DEATH_FADE_IN;
 
-const CHANGE_ROOM_FADE_OUT = 2;
-const CHANGE_ROOM_HOLD = 0;
-const CHANGE_ROOM_FADE_IN = 2;
-const CHANGE_ROOM_FRAMES = CHANGE_ROOM_FADE_OUT + CHANGE_ROOM_HOLD + CHANGE_ROOM_FADE_IN;
+const COMPLETE_LEVEL_FADE_OUT = 2;
+// One more frame than the fade, so that the last frame drawn is fully faded.
+const COMPLETE_LEVEL_FRAMES = COMPLETE_LEVEL_FADE_OUT + 1;
 
 /** A convenience type for two perspectives on time during an animation. */
 export type Time = {
@@ -80,23 +78,10 @@ export function applyIfaceAnimation(a: Animation, state: MainState, frc: number 
     case 'SpendCoinAnimation': return iface;
     case 'ButtonToggleAnimation': return iface;
     case 'BusButtonToggleAnimation': return iface;
-    case 'ChangeLevelAnimation': {
-      let blackout = produce(iface, s => {
-        if (fr <= CHANGE_ROOM_FADE_OUT) {
-          s.blackout = fr / CHANGE_ROOM_FADE_OUT;
-        }
-        else if (fr <= CHANGE_ROOM_FADE_OUT + CHANGE_ROOM_HOLD) {
-          s.blackout = 1;
-        }
-        else {
-          s.blackout = (CHANGE_ROOM_FRAMES - fr) / CHANGE_ROOM_FADE_OUT;
-        }
+    case 'CompleteLevelAnimation':
+      return produce(iface, s => {
+        s.blackout = Math.min(1, fr / COMPLETE_LEVEL_FADE_OUT);
       });
-      if (fr >= CHANGE_ROOM_FADE_OUT)
-        blackout = setWorldFromView(blackout,
-          centeredWorldFromView(a.newPosition, zoom, fieldTiles));
-      return blackout;
-    }
     case 'EntityAnimation': {
       return iface;
     }
@@ -128,7 +113,7 @@ export function uiDuration(a: Animation): number {
     case 'SpendCoinAnimation': return 1;
     case 'ButtonToggleAnimation': return 1;
     case 'BusButtonToggleAnimation': return 1;
-    case 'ChangeLevelAnimation': return CHANGE_ROOM_FRAMES;
+    case 'CompleteLevelAnimation': return COMPLETE_LEVEL_FRAMES;
     case 'ExitLevelAnimation': return 1;
     case 'EntityAnimation': return MOVE_FRAMES;
     case 'EntityDeathAnimation': return MOVE_FRAMES;
@@ -225,18 +210,3 @@ export function gameStateAtFrame(prev: GameState, anims: GameAnimation[], frame:
   return s;
 }
 
-/**
- * The game state to draw at a frame of a move's animations, including
- * any change of level.
- * @param s The state before the move
- * @param anims The move's animations
- * @param frame The number of frames since the animations started
- */
-export function drawnGameState(s: MainState, anims: Animation[], frame: number): GameState {
-  let game = gameStateAtFrame(s.game, anims.filter(isGameAnimation), frame);
-  for (const a of anims) {
-    if (a.t == 'ChangeLevelAnimation' && frame >= CHANGE_ROOM_FADE_OUT)
-      game = enterLevel(game, levelDataOf(s, a.newLevel), a.newPosition);
-  }
-  return game;
-}

@@ -13,6 +13,13 @@ import { produce } from 'immer';
 import { useLoadState } from './assets';
 import { provideMusic } from './sound';
 import { Effect } from './effect-types';
+import { LevelSelect } from './components/level-select';
+import { allLevelsOf, startLevel } from './levels';
+
+/** The levels offered by the level select; names starting with `_` are test levels. */
+function selectableLevels(main: MainState): string[] {
+  return Object.keys(allLevelsOf(main)).filter(name => !name.startsWith('_')).sort();
+}
 
 function reduceWithEffects(state: State, action: Action): { state: State, effects: Effect[] | undefined } {
   switch (state.t) {
@@ -21,7 +28,19 @@ function reduceWithEffects(state: State, action: Action): { state: State, effect
         return { state: { t: 'settings', prev: state.state, settingsState: state.state.settings }, effects: [] };
       }
       const { state: mstate, effects } = extractEffects<Action, Effect, MainState>(reduceMain)(state.state, action);
+      if (mstate.levelCompleted) {
+        const main = produce(mstate, s => { s.levelCompleted = false; });
+        return { state: { t: 'levelSelect', main }, effects };
+      }
       return { state: { t: 'main', state: mstate }, effects };
+    }
+    case 'levelSelect': {
+      switch (action.t) {
+        case 'selectLevel':
+          return { state: { t: 'main', state: startLevel(state.main, action.name) }, effects: [] };
+        default:
+          return { state, effects: [] };
+      }
     }
     case 'title': {
       switch (action.t) {
@@ -74,6 +93,7 @@ export function App(props: {}): JSX.Element {
         return <TitleCard loadState={loadState} dispatch={dispatch} />;
       return <MainComp state={state.state} assets={loadState.assets} dispatch={dispatch} />;
     case 'title': return <TitleCard loadState={loadState} dispatch={dispatch} />;
+    case 'levelSelect': return <LevelSelect levels={selectableLevels(state.main)} dispatch={dispatch} />;
     case 'settings': return <Settings state={state.settingsState} prev={state.prev} dispatch={action => dispatch({ t: 'settingsAction', action })} />;
   }
 }
