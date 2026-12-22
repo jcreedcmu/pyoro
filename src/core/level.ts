@@ -13,6 +13,8 @@ export type LevelData = {
   initOverlay: DynamicLayer,
   boundRect: Brect,
   busState: Record<Bus, boolean>,
+  /** Where the player starts when entering the level. */
+  playerStart: Point,
 }
 
 /**
@@ -50,6 +52,7 @@ export function emptyLevelData(): LevelData {
     initOverlay: getEmptyOverlay(),
     boundRect: { min: { x: 0, y: 0 }, max: { x: 0, y: 0 } },
     busState: { red: false, green: false, blue: false },
+    playerStart: { x: 0, y: 0 },
   };
 }
 

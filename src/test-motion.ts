@@ -35,8 +35,8 @@ export function testInitialGameState(levelName: string): GameState {
     },
     currentLevel: 'start',
     inventory: { teal_fruit: undefined, },
-    lastSave: { x: 0, y: 0 },
-    player: init_player,
+    lastSave: allLevels[levelName].playerStart,
+    player: { ...init_player, pos: allLevels[levelName].playerStart },
     time: 0,
   };
 }

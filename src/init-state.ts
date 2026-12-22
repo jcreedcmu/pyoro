@@ -32,12 +32,12 @@ export const initMainState: MainState = {
   effects: [],
   settings: initSettingsState,
   game: {
-    player: init_player,
+    player: { ...init_player, pos: allLevels.start.playerStart },
     currentLevelState: mkLevel(allLevels.start),
     levels: allLevels,
     currentLevel: 'start',
     inventory: {},
-    lastSave: { x: 0, y: 0 },
+    lastSave: allLevels.start.playerStart,
     time: 0,
   },
   iface: {

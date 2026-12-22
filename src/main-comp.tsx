@@ -32,6 +32,7 @@ function cursorOfToolState(toolState: ToolState): CSS.Property.Cursor {
     case 'pencil_tool': return 'cell';
     case 'modify_tool': return 'url(/assets/modify-tool.png) 8 8, auto';
     case 'test_tool': return 'pointer';
+    case 'start_tool': return 'crosshair';
   }
 }
 
@@ -106,8 +107,14 @@ function renderModifyPanel(state: MainState, dispatch: Dispatch): JSX.Element | 
   }
 }
 
+/** Whether the level picker is shown along the bottom of the play area. */
+function showsLevelPicker(state: MainState): boolean {
+  const t = state.iface.toolState.t;
+  return t != 'play_tool' && t != 'test_tool';
+}
+
 function renderLevelPicker(state: MainState, dispatch: Dispatch): JSX.Element | undefined {
-  if (state.iface.toolState.t != 'pencil_tool')
+  if (!showsLevelPicker(state))
     return undefined;
   const options = Object.keys(state.game.levels).sort().map(level => {
     return <option value={level}>{level}</option>;
@@ -363,7 +370,7 @@ export function MainComp(props: { state: MainState, assets: Assets, dispatch: Di
   // On a touch device the gear lives in the menu bar instead, out of
   // reach of a thumb working the pad.
   const settingsButtonStyle: React.CSSProperties = {
-    bottom: state.iface.toolState.t == 'pencil_tool' ? '3.5em' : '0',
+    bottom: showsLevelPicker(state) ? '3.5em' : '0',
   };
 
   const renameLevelModal = state.modals.renameLevel ? <RenameLevel dispatch={dispatch} data={state.modals.renameLevel} levels={Object.keys(state.game.levels)} /> : undefined;

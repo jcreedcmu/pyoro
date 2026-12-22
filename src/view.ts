@@ -195,6 +195,8 @@ function spriteLocOfTool(s: ToolTile): Point {
     case 'play_tool_active': return { x: 13, y: 1 };
     case 'test_tool_inactive': return { x: 14, y: 0 };
     case 'test_tool_active': return { x: 14, y: 1 };
+    case 'start_tool_inactive': return { x: 15, y: 0 };
+    case 'start_tool_active': return { x: 15, y: 1 };
   }
 }
 
@@ -320,6 +322,15 @@ function drawField(fv: FView, state: MainState): void {
   const basePlayerSprite: PlayerSprite = player.dead ? 'player_dead' : player.animState;
   const playerSprite: PlayerSprite = (basePlayerSprite == 'player' &&
     player.combo != undefined && player.combo.dir.x != 0 && player.combo.rep >= COMBO_THRESHOLD) ? 'player_run' : basePlayerSprite;
+
+  // In the editor, show where the player starts in this level.
+  if (isToolbarActive(state)) {
+    d.save();
+    d.globalAlpha = 0.5;
+    draw_sprite(fv, spriteLocOfPlayer('player'),
+      cell_rect_in_canvas(fv.vd, state.iface, getCurrentLevelData(state.game).playerStart));
+    d.restore();
+  }
 
   // draw player
   const player_rect_in_canvas = cell_rect_in_canvas(fv.vd, state.iface, player.pos);

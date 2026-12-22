@@ -15,6 +15,7 @@ export type Tool =
   | 'pencil_tool'
   | 'modify_tool'
   | 'test_tool'
+  | 'start_tool'
   ;
 
 /** A state of a tool button in the editor UI. */

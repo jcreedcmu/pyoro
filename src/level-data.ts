@@ -157,6 +157,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "prev_start": {
@@ -2045,6 +2049,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": -7,
+      "y": -7
     }
   },
   "boxes": {
@@ -2477,6 +2485,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": -1,
+      "y": 0
     }
   },
   "boxes2": {
@@ -3070,6 +3082,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "sideblock": {
@@ -3453,6 +3469,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": true,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 10,
+      "y": -5
     }
   },
   "boxes3": {
@@ -3701,6 +3721,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": true,
       "green": true,
       "blue": false
+    },
+    "playerStart": {
+      "x": -3,
+      "y": 0
     }
   },
   "_test1": {
@@ -3728,6 +3752,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test2": {
@@ -3761,6 +3789,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test3": {
@@ -3794,6 +3826,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test4": {
@@ -3833,6 +3869,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test5": {
@@ -3866,6 +3906,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test6": {
@@ -3905,6 +3949,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test7": {
@@ -3938,6 +3986,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test8": {
@@ -3990,6 +4042,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test9": {
@@ -4038,6 +4094,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "button-hack": {
@@ -4472,6 +4532,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test10": {
@@ -4499,6 +4563,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test11": {
@@ -4538,6 +4606,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "_test12": {
@@ -4583,6 +4655,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "pool": {
@@ -4859,6 +4935,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "pool2": {
@@ -4902,6 +4982,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": false,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": 0,
+      "y": 0
     }
   },
   "pile_of_boxes": {
@@ -5378,6 +5462,10 @@ export const allLevels: Record<string, LevelData> = {
       "red": true,
       "green": false,
       "blue": false
+    },
+    "playerStart": {
+      "x": -3,
+      "y": 0
     }
   }
 };

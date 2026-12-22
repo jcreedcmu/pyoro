@@ -17,7 +17,7 @@ import { getFieldTiles } from './transforms';
 import { canvasPointOfClientPoint, wpoint_of_vd } from './view';
 import { mkLevel } from './core/level';
 import { mod } from './core/util';
-import { getInitOverlay } from './core/game-state';
+import { getCurrentLevelData, getInitOverlay } from './core/game-state';
 import { tileOfGameState } from './core/board';
 import { isGameAnimation, Animation } from './animation-types';
 import { Command } from './key-bindable';
@@ -250,7 +250,9 @@ export function reduceMain(s: MainState, a: Action): MainState {
     });
     case 'setCurrentLevel':
       const newGameState = produce(setCurrentLevel(s.game, a.name), s => {
-        s.player.pos = { x: 0, y: 0 };
+        const start = getCurrentLevelData(s).playerStart;
+        s.player.pos = start;
+        s.lastSave = start;
       });
       return produce(s, s => {
         s.game = newGameState;

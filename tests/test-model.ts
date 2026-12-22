@@ -97,6 +97,7 @@ describe('getAllLevels', () => {
         initOverlay: { tiles: {} },
         boundRect: { min: { x: -1, y: -1 }, max: { x: 1, y: 2 } },
         busState: { red: false, green: false, blue: false },
+        playerStart: { x: 0, y: 0 },
       }
     };
     expect(getAllLevels(s)).toEqual(expected1);
@@ -107,6 +108,7 @@ describe('getAllLevels', () => {
         initOverlay: { tiles: { '0,2': dynamicOfTile(boxTile()) } },
         boundRect: { min: { x: -1, y: -1 }, max: { x: 1, y: 2 } },
         busState: { red: false, green: false, blue: false },
+        playerStart: { x: 0, y: 0 },
       }
     };
     expect(getAllLevels(s)).toEqual(expected2);

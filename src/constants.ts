@@ -18,6 +18,7 @@ export const tools: Tool[] = [
   'hand_tool',
   'modify_tool',
   'test_tool',
+  'start_tool',
 ]
 
 export const editTiles: Tile[][] = [

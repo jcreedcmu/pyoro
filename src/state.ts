@@ -131,4 +131,5 @@ export type ToolState =
   | KeyBindableToolState
   | { t: 'modify_tool', modifyCell: Point | null, panelState: ModifyPanelState }
   | { t: 'test_tool', testToolState: TestToolState }
+  | { t: 'start_tool' }
   ;

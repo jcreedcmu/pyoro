@@ -228,6 +228,10 @@ export function handle_world_mousedown(s: MainState, rawPoint: Point, worldPoint
       return s;
     case 'test_tool':
       return s;
+    case 'start_tool':
+      return produce(s, s => {
+        getCurrentLevelData(s.game).playerStart = worldPoint;
+      });
   }
 }
 
@@ -269,6 +273,7 @@ function initialToolState(t: Tool): ToolState {
     case 'modify_tool': return { t: 'modify_tool', modifyCell: null, panelState: { t: 'none' } };
     case 'play_tool': return { t: 'play_tool' };
     case 'test_tool': return { t: 'test_tool', testToolState: { testIx: 0, testTime: 0 } };
+    case 'start_tool': return { t: 'start_tool' };
   }
 }
 
@@ -320,6 +325,7 @@ export function getAllLevels(s: GameState): Record<string, LevelData> {
       initOverlay: layer,
       boundRect: ld.boundRect,
       busState: ld.busState,
+      playerStart: ld.playerStart,
     };
   });
 }
