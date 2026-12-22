@@ -172,3 +172,10 @@ export function duration(a: Animation): number {
     case 'LateGenericMoveAnimation': return 1;
   }
 }
+
+export function renderGameAnims(anims: Animation[], fr: number | 'complete', s: GameState): GameState {
+  anims.forEach(anim => {
+    s = applyGameAnimation(anim, s, fr);
+  });
+  return s;
+}

@@ -1,5 +1,6 @@
 import { Facing, Move, PlayerSprite } from './core/types';
-import { animateMove, renderGameAnims } from './core/model';
+import { animateMove } from './core/move';
+import { renderGameAnims } from './core/game-animation';
 import { Point, vequal } from './core/lib/point';
 import { GameState, init_player } from './core/game-state';
 import { getVerticalImpetus } from './player-accessors';

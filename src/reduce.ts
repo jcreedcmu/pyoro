@@ -6,7 +6,8 @@ import { cropLevel, renameLevel, setCurrentLevel } from './core/game-state-acces
 import { getMouseCache, setMouseCache } from './core/main-state-access';
 import { putDynamicTile, weakTileEq } from './core/layer';
 import { logger } from './debug';
-import { animator_for_move, handle_toolbar_mousedown, handle_world_drag, handle_world_mousedown, renderGameAnims, renderIfaceAnims } from './core/model';
+import { animator_for_move, handle_toolbar_mousedown, handle_world_drag, handle_world_mousedown, renderIfaceAnims } from './core/model';
+import { renderGameAnims } from './core/game-animation';
 import { runSetter } from './optic';
 import { MainState } from './core/state';
 import * as testTools from './test-tools';
