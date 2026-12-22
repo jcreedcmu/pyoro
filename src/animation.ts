@@ -19,7 +19,7 @@ const DEATH_HOLD = 0;
 const DEATH_FADE_IN = 2;
 const DEATH_FRAMES = DEATH_FADE_OUT + DEATH_HOLD + DEATH_FADE_IN;
 
-const COMPLETE_LEVEL_FADE_OUT = 2;
+const COMPLETE_LEVEL_FADE_OUT = 6;
 // One more frame than the fade, so that the last frame drawn is fully faded.
 const COMPLETE_LEVEL_FRAMES = COMPLETE_LEVEL_FADE_OUT + 1;
 
@@ -209,4 +209,3 @@ export function gameStateAtFrame(prev: GameState, anims: GameAnimation[], frame:
   }
   return s;
 }
-

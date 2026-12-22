@@ -94,11 +94,10 @@ export function getSoundService(): Sound {
 }
 
 /**
- * Brings up the audio context and starts the music. iOS permits either
- * only from inside a user gesture handler, and effects run in a
- * microtask after the handler has returned, so the title card calls
- * this directly from its click rather than waiting for the effect.
- * Calling it more than once does nothing further.
+ * Brings up the audio context. iOS permits this only from inside a
+ * user gesture handler, and effects run in a microtask after the
+ * handler has returned, so the title card calls this directly from its
+ * click. Calling it more than once does nothing further.
  */
 export function startAudio(): void {
   const sound = getSoundService();
@@ -106,7 +105,21 @@ export function startAudio(): void {
   if (sound.audio_context.state == 'suspended') {
     sound.audio_context.resume().catch(e => { console.warn('audio did not resume', e); });
   }
-  sound.music.play().catch(e => { console.warn('music did not start', e); });
+}
+
+/**
+ * Starts the music. Like {@link startAudio}, iOS permits this only
+ * from inside a user gesture handler, so the level select calls it
+ * directly from its click.
+ */
+export function startMusic(): void {
+  getSoundService().music.play().catch(e => { console.warn('music did not start', e); });
+}
+
+export function stopMusic(): void {
+  if (soundService != undefined) {
+    soundService.music.pause();
+  }
 }
 
 export function setMusicVolume(vol: number): void {

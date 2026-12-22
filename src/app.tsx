@@ -30,7 +30,7 @@ function reduceWithEffects(state: State, action: Action): { state: State, effect
       const { state: mstate, effects } = extractEffects<Action, Effect, MainState>(reduceMain)(state.state, action);
       if (mstate.levelCompleted) {
         const main = produce(mstate, s => { s.levelCompleted = false; });
-        return { state: { t: 'levelSelect', main }, effects };
+        return { state: { t: 'levelSelect', main }, effects: [...(effects ?? []), { t: 'stopMusic' }] };
       }
       return { state: { t: 'main', state: mstate }, effects };
     }
@@ -45,7 +45,7 @@ function reduceWithEffects(state: State, action: Action): { state: State, effect
     case 'title': {
       switch (action.t) {
         case 'startGame':
-          return { state: { t: 'main', state: initMainState }, effects: [{ t: 'startSound' }] };
+          return { state: { t: 'levelSelect', main: initMainState }, effects: [] };
         default:
           return { state, effects: [] };
       }

@@ -4,7 +4,7 @@ import { LevelData } from './core/level';
 import { logger } from './debug';
 import { getAllLevels } from './model';
 import { allLevelsOf } from './levels';
-import { getSoundService, setMusicVolume, setSfxVolume, startAudio } from './sound';
+import { getSoundService, setMusicVolume, setSfxVolume, stopMusic } from './sound';
 import { MainState, State } from './state';
 import { Effect, SoundEffect } from './effect-types';
 
@@ -30,12 +30,20 @@ export function doEffect(state: State, dispatch: Dispatch, effect: Effect) {
             .catch(console.error);
           break;
         case 'soundEffect': doSoundEffect(effect.sound); return;
-        case 'startSound': startAudio(); return;
+        case 'stopMusic': stopMusic(); return;
         case 'realizeSoundSettings': {
           setSfxVolume(effect.sfxVolume);
           setMusicVolume(effect.musicVolume);
         } return;
       }
+      return;
+    case 'levelSelect': {
+      switch (effect.t) {
+        case 'soundEffect': doSoundEffect(effect.sound); return;
+        case 'stopMusic': stopMusic(); return;
+      }
+      return;
+    }
     case 'settings': {
       switch (effect.t) {
         case 'realizeSoundSettings': {

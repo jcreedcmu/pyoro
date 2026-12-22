@@ -1,7 +1,7 @@
 export type Effect =
   | { t: 'scheduleFrame' }
   | { t: 'saveOverlay' }
-  | { t: 'startSound' }
+  | { t: 'stopMusic' }
   | { t: 'realizeSoundSettings', musicVolume: number, sfxVolume: number }
   | { t: 'soundEffect', sound: SoundEffect };
 ;
