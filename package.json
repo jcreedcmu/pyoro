@@ -10,7 +10,6 @@
     "esbuild": "^0.23.0",
     "eslint": "^9.39.5",
     "eslint-plugin-import": "^2.32.0",
-    "typedoc": "^0.26.5",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.76.0"
   },
@@ -18,8 +17,7 @@
     "test": "jest --watch",
     "test-ci": "jest",
     "lint": "eslint",
-    "start": "node server.js",
-    "docs": "typedoc src/*.ts --watch"
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
