@@ -136,11 +136,33 @@ function getForceType(state: GameState, pos: Point): ForceType {
  * @param move The player's move
  * @returns A list of {@link Animation}s that result from the move.
  *
- * The animations we return here are concurrent
+ * The returned list is the complete description of the move's effect
+ * on the game state: applying it in order yields the next state.
+ * Every move that isn't interface-only is wrapped in
+ * `EarlyGenericMoveAnimation`, which adjusts oxygen and item timers
+ * before the player moves, and `LateGenericMoveAnimation`, whose
+ * obstruction removal reads the player's new position.
+ *
+ * The animations are rendered concurrently.
  * FUTURE: Maybe allow a DAG of animations related by causal
  * dependency. tom7 suggested this based on experience with Escape.
  */
 export function animateMove(state: GameState, move: Move): Animation[] {
+  const anims = animateSpecificMove(state, move);
+  if (isInterfaceOnlyMove(move))
+    return anims;
+  return [
+    { t: 'EarlyGenericMoveAnimation' },
+    ...anims,
+    { t: 'LateGenericMoveAnimation' },
+  ];
+}
+
+/**
+ * The animations specific to this move, without the generic move
+ * animations that {@link animateMove} adds.
+ */
+function animateSpecificMove(state: GameState, move: Move): Animation[] {
   const forcedBlocks: ForcedBlock[] = []
   const anims: Animation[] = [];
 
@@ -354,15 +376,7 @@ export function animator_for_move(s: MainState, move: Move): Animator {
   const animsViewport = animateViewPort(s, move, nextPos);
   const dur = max([...animsGame.map(a => duration(a)), ...animsViewport.map(a => duration(a))]);
 
-  let anims = [...animsGame, ...animsViewport];
-
-  if (!isInterfaceOnlyMove(move)) {
-    anims = [
-      { t: 'EarlyGenericMoveAnimation' },
-      ...anims,
-      { t: 'LateGenericMoveAnimation' },
-    ];
-  }
+  const anims = [...animsGame, ...animsViewport];
 
   return { dur, anims };
 }
