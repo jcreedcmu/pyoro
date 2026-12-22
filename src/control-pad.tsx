@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { Dispatch } from './action';
-import { ControlPadSetting } from './state';
+import { ControlPadSetting } from './core/state';
 import { TouchButton } from './touch-button';
-import { Move } from './types';
+import { Move } from './core/types';
 
 /**
  * Whether to show the pad, given the player's preference. 'auto' asks

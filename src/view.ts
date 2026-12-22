@@ -1,23 +1,23 @@
 import { produce } from 'immer';
-import { COMBO_THRESHOLD, editTiles, guiData, NUM_INVENTORY_ITEMS, NUM_TILES, rotateTile, SCALE, TILE_SIZE, tools } from './constants';
-import { isToolbarActive } from './game-state-access';
-import { emptyTile, getItem, PointMap, putItem } from './layer';
+import { COMBO_THRESHOLD, editTiles, guiData, NUM_INVENTORY_ITEMS, NUM_TILES, rotateTile, SCALE, TILE_SIZE, tools } from './core/constants';
+import { isToolbarActive } from './core/game-state-access';
+import { emptyTile, getItem, PointMap, putItem } from './core/layer';
 import { fillRect, fillText, pathRect, strokeRect } from './lib/dutil';
-import { int, Point, vdiag, vint, vm, vm2, vplus, vscale, vsub } from './lib/point';
-import { apply, compose, inverse, mkSE2 } from './lib/se2';
+import { int, Point, vdiag, vint, vm, vm2, vplus, vscale, vsub } from './core/lib/point';
+import { apply, compose, inverse, mkSE2 } from './core/lib/se2';
 import { apply_to_rect } from './lib/se2-extra';
-import { Rect } from './lib/types';
+import { Rect } from './core/lib/types';
 import { DEBUG } from './debug';
-import { renderGameAnims, renderIfaceAnims, show_empty_tile_override, tileOfState } from './model';
-import { IfaceState, MainState } from './state';
-import { Combo, GameState, getBoundRect, getCurrentLevel, getCurrentLevelData } from './game-state';
+import { renderGameAnims, renderIfaceAnims, show_empty_tile_override, tileOfState } from './core/model';
+import { IfaceState, MainState } from './core/state';
+import { Combo, GameState, getBoundRect, getCurrentLevel, getCurrentLevelData } from './core/game-state';
 import { getTestState } from './test-state';
-import { getCanvasFromWorld, getWorldFromCanvas, getWorldFromView } from './transforms';
-import { Item, PlayerSprite, Tile, ToolTile } from './types';
-import * as u from './util';
-import { rgba } from './util';
-import { MobileType } from './entity';
-import { WidgetPoint, ViewData } from './view-data';
+import { getCanvasFromWorld, getWorldFromCanvas, getWorldFromView } from './core/transforms';
+import { Item, PlayerSprite, Tile, ToolTile } from './core/types';
+import * as u from './core/util';
+import { rgba } from './core/util';
+import { MobileType } from './core/entity';
+import { WidgetPoint, ViewData } from './core/view-data';
 
 // Functional View Data
 export type FView = {

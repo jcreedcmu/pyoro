@@ -1,14 +1,14 @@
-import { FULL_IMPETUS } from '../src/constants';
-import { boxTile, dynamicOfTile, emptyTile, mapPointMap, PointMap } from '../src/layer';
-import { _putTileInGameStateInitOverlay, animateMove, getAllLevels, renderGameAnims } from '../src/model';
+import { FULL_IMPETUS } from '../src/core/constants';
+import { boxTile, dynamicOfTile, emptyTile, mapPointMap, PointMap } from '../src/core/layer';
+import { _putTileInGameStateInitOverlay, animateMove, getAllLevels, renderGameAnims } from '../src/core/model';
 import { executeMove, motionTestPasses, motionTestSuite, testInitialGameState } from '../src/test-motion';
-import { GameState, init_player } from '../src/game-state';
-import { Tile, Move, DynamicTile } from '../src/types';
+import { GameState, init_player } from '../src/core/game-state';
+import { Tile, Move, DynamicTile } from '../src/core/types';
 import { getVerticalImpetus } from '../src/player-accessors';
-import { LevelData, mkLevel } from '../src/level';
+import { LevelData, mkLevel } from '../src/core/level';
 import { allLevels } from '../src/level-data';
-import { entityTick, targetPhase, TargetPhaseContext } from '../src/physics';
-import { tileOfGameState } from '../src/board';
+import { entityTick, targetPhase, TargetPhaseContext } from '../src/core/physics';
+import { tileOfGameState } from '../src/core/board';
 
 describe('Entity tick', () => {
   it('should be impetus-neutral while climbing ladder', () => {

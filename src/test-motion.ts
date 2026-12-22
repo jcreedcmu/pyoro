@@ -1,9 +1,9 @@
-import { Facing, Move, PlayerSprite } from './types';
-import { animateMove, renderGameAnims } from './model';
-import { Point, vequal } from './lib/point';
-import { GameState, init_player } from './game-state';
+import { Facing, Move, PlayerSprite } from './core/types';
+import { animateMove, renderGameAnims } from './core/model';
+import { Point, vequal } from './core/lib/point';
+import { GameState, init_player } from './core/game-state';
 import { getVerticalImpetus } from './player-accessors';
-import { mkLevel } from './level';
+import { mkLevel } from './core/level';
 import { allLevels } from './level-data';
 
 export type MotionTestAssertion =

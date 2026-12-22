@@ -2,13 +2,13 @@ import { cameraOfGesture, GestureAnchor } from '../src/camera-gesture';
 import {
   cameraCenter, cameraZoomOfWorldFromView, centeredWorldFromView, clampCamera,
   DEFAULT_TILES_VISIBLE_X, MAX_CAMERA_ZOOM, MIN_CAMERA_ZOOM
-} from '../src/camera';
-import { NUM_TILES } from '../src/constants';
+} from '../src/core/camera';
+import { NUM_TILES } from '../src/core/constants';
 import { initMainState } from '../src/init-state';
-import { Point } from '../src/lib/point';
-import { apply, compose, inverse, SE2 } from '../src/lib/se2';
-import { getCanvasFromView } from '../src/transforms';
-import { ViewData } from '../src/view-data';
+import { Point } from '../src/core/lib/point';
+import { apply, compose, inverse, SE2 } from '../src/core/lib/se2';
+import { getCanvasFromView } from '../src/core/transforms';
+import { ViewData } from '../src/core/view-data';
 
 const vd: ViewData = {
   origin: { x: 100, y: 50 }, wsize: { x: 800, y: 600 },

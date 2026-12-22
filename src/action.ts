@@ -1,10 +1,10 @@
 import { Setter } from "./optic";
-import { Point } from "./lib/point";
-import { SE2 } from "./lib/se2";
-import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields, ToolState, PanelStateFieldTypes, SettingsAction } from "./state";
+import { Point } from "./core/lib/point";
+import { SE2 } from "./core/lib/se2";
+import { ButtonedTileFields, DoorTileFields, MainState, TimedTileFields, ToolState, PanelStateFieldTypes, SettingsAction } from "./core/state";
 import * as testTools from './test-tools';
-import { KeyBindableAction } from "./key-bindable";
-import { ViewData } from "./view-data";
+import { KeyBindableAction } from "./core/key-bindable";
+import { ViewData } from "./core/view-data";
 
 export type Dispatch = (a: Action) => void;
 

@@ -1,4 +1,4 @@
-import { RenameLevelData } from './core/rename-level';
+import { RenameLevelData } from './rename-level';
 import { GameState } from './game-state';
 import { Point } from './lib/point';
 import { SE2 } from './lib/se2';

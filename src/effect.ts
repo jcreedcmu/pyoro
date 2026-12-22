@@ -1,11 +1,11 @@
 import { Dispatch } from './action';
-import { FRAME_DURATION_MS } from './constants';
-import { LevelData } from './level';
+import { FRAME_DURATION_MS } from './core/constants';
+import { LevelData } from './core/level';
 import { logger } from './debug';
-import { getAllLevels } from './model';
+import { getAllLevels } from './core/model';
 import { getSoundService, setMusicVolume, setSfxVolume, startAudio } from './sound';
-import { MainState, State } from './state';
-import { Effect, SoundEffect } from './effect-types';
+import { MainState, State } from './core/state';
+import { Effect, SoundEffect } from './core/effect-types';
 
 export function doEffect(state: State, dispatch: Dispatch, effect: Effect) {
   switch (state.t) {

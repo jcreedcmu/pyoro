@@ -1,7 +1,7 @@
-import { apply, SE2 } from "./se2";
-import { Point } from "./point";
-import { vm2, vmul, vsub } from "./point";
-import { Rect } from "./types";
+import { apply, SE2 } from "../core/lib/se2";
+import { Point } from "../core/lib/point";
+import { vm2, vmul, vsub } from "../core/lib/point";
+import { Rect } from "../core/lib/types";
 
 export function apply_to_rect(a: SE2, x: Rect): Rect {
   return {

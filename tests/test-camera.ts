@@ -1,10 +1,10 @@
 import {
   cameraScaleOfZoom, cameraZoomOfWorldFromView, centeredWorldFromView,
   DEFAULT_TILES_VISIBLE_X, defaultCameraZoom
-} from '../src/camera';
-import { NUM_TILES, TILE_SIZE } from '../src/constants';
-import { Point } from '../src/lib/point';
-import { apply, inverse, SE2 } from '../src/lib/se2';
+} from '../src/core/camera';
+import { NUM_TILES, TILE_SIZE } from '../src/core/constants';
+import { Point } from '../src/core/lib/point';
+import { apply, inverse, SE2 } from '../src/core/lib/se2';
 
 /** How many world tiles the field shows, given a camera. */
 function tilesVisible(world_from_view: SE2): Point {

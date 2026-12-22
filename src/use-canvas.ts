@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Point } from './lib/point';
+import { Point } from './core/lib/point';
 
 export type CanvasInfo = {
   c: HTMLCanvasElement,

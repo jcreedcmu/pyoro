@@ -1,9 +1,9 @@
 import * as React from 'react';
-import { MainState, TestToolState } from './state';
+import { MainState, TestToolState } from './core/state';
 import { MotionTest, MotionTestAssertion, motionTestResult, MotionTestStep, motionTestSuite } from './test-motion';
 import { produce } from 'immer';
-import { mod } from './util';
-import { Level, LevelData } from './level';
+import { mod } from './core/util';
+import { Level, LevelData } from './core/level';
 
 export type Action =
   | { t: 'prevTest' }

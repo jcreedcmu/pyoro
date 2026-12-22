@@ -1,11 +1,11 @@
 import { initBindings } from "./bindings";
-import { centeredWorldFromView, defaultCameraZoom } from "./camera";
-import { NUM_TILES } from "./constants";
-import { mkLevel } from "./level";
+import { centeredWorldFromView, defaultCameraZoom } from "./core/camera";
+import { NUM_TILES } from "./core/constants";
+import { mkLevel } from "./core/level";
 import { allLevels } from "./level-data";
-import { MainState, SettingsState, State } from "./state";
-import { init_player } from "./game-state";
-import { mapValues } from "./util";
+import { MainState, SettingsState, State } from "./core/state";
+import { init_player } from "./core/game-state";
+import { mapValues } from "./core/util";
 
 export const initState: State = {
   t: 'title'

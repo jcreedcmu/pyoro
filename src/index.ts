@@ -1,5 +1,5 @@
 import * as dat from 'dat.gui';
-import { guiData } from './constants';
+import { guiData } from './core/constants';
 import { DEBUG } from './debug';
 import { initView } from './init-view';
 import { loadAssets } from './assets';

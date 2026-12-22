@@ -1,23 +1,23 @@
 import { produce } from 'immer';
 import { Action } from './action';
-import { editTiles } from './constants';
-import { clampCamera } from './camera';
-import { cropLevel, getMouseCache, renameLevel, setCurrentLevel, setMouseCache } from './game-state-access';
-import { putDynamicTile, weakTileEq } from './layer';
+import { editTiles } from './core/constants';
+import { clampCamera } from './core/camera';
+import { cropLevel, getMouseCache, renameLevel, setCurrentLevel, setMouseCache } from './core/game-state-access';
+import { putDynamicTile, weakTileEq } from './core/layer';
 import { logger } from './debug';
-import { animator_for_move, handle_toolbar_mousedown, handle_world_drag, handle_world_mousedown, renderGameAnims, renderIfaceAnims } from './model';
+import { animator_for_move, handle_toolbar_mousedown, handle_world_drag, handle_world_mousedown, renderGameAnims, renderIfaceAnims } from './core/model';
 import { runSetter } from './optic';
-import { MainState } from './state';
+import { MainState } from './core/state';
 import * as testTools from './test-tools';
-import { DynamicTile, Move, Tile } from './types';
-import { getFieldTiles } from './transforms';
+import { DynamicTile, Move, Tile } from './core/types';
+import { getFieldTiles } from './core/transforms';
 import { canvasPointOfClientPoint, wpoint_of_vd } from './view';
-import { mkLevel } from './level';
-import { mod } from './util';
-import { getInitOverlay } from './game-state';
-import { tileOfGameState } from './board';
-import { Animation } from './animation-types';
-import { Command } from './key-bindable';
+import { mkLevel } from './core/level';
+import { mod } from './core/util';
+import { getInitOverlay } from './core/game-state';
+import { tileOfGameState } from './core/board';
+import { Animation } from './core/animation-types';
+import { Command } from './core/key-bindable';
 
 
 export function reduceCommand(s: MainState, cmd: Command): MainState {

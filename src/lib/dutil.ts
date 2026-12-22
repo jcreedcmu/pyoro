@@ -1,5 +1,5 @@
-import { Color, Rect } from './types';
-import { Point, vadd, vint, vm, vscale, vsub } from './point';
+import { Color, Rect } from '../core/lib/types';
+import { Point, vadd, vint, vm, vscale, vsub } from '../core/lib/point';
 
 export type Buffer = {
   c: HTMLCanvasElement,

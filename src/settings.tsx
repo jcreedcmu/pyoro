@@ -1,11 +1,11 @@
 import { produce } from 'immer';
 import * as React from 'react';
 import { DEBUG } from './debug';
-import { ControlPadSetting, MainState, SettingsState, SettingsAction } from './state';
+import { ControlPadSetting, MainState, SettingsState, SettingsAction } from './core/state';
 import { actionOfExternalKeyBind, allKeyBinds } from './bindings';
 import { key } from './key';
 import { initSettingsState } from './init-state';
-import { KeyBindableAction, ExternalKeyBind } from './key-bindable';
+import { KeyBindableAction, ExternalKeyBind } from './core/key-bindable';
 
 type Dispatch = (action: SettingsAction) => void;
 

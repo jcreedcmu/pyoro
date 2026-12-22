@@ -5,14 +5,14 @@ import { extractEffects, postExtractEffects } from './extract-effects';
 import { initMainState, initState } from './init-state';
 import { MainComp } from './main-comp';
 import { reduceMain } from './reduce';
-import { MainState, SettingsState, State } from './state';
+import { MainState, SettingsState, State } from './core/state';
 import { TitleCard } from './title';
 import { useEffectfulReducer } from './use-effectful-reducer';
 import { reduceSettings, Settings } from './settings';
 import { produce } from 'immer';
 import { useLoadState } from './assets';
 import { provideMusic } from './sound';
-import { Effect } from './effect-types';
+import { Effect } from './core/effect-types';
 
 function reduceWithEffects(state: State, action: Action): { state: State, effects: Effect[] | undefined } {
   switch (state.t) {

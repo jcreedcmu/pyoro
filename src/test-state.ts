@@ -1,6 +1,6 @@
-import { Level, LevelData } from "./level";
-import { TestToolState } from "./state";
-import { GameState } from "./game-state";
+import { Level, LevelData } from "./core/level";
+import { TestToolState } from "./core/state";
+import { GameState } from "./core/game-state";
 import { motionTestResult, motionTestSuite, testInitialGameState } from "./test-motion";
 
 export function getTestState(testToolState: TestToolState): GameState {
