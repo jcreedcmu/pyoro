@@ -1,6 +1,6 @@
 import { produce } from 'immer';
 import { COMBO_THRESHOLD, PLAYER_WEIGHT } from './constants';
-import { pointMapEntries, tileEq } from './layer';
+import { tileEq } from './layer';
 import { Point, vadd, vplus } from './lib/point';
 import { entityAtPoint, ForcedBlock, ForceType, getItem, isDeadly, isSupportedInStateExcluding } from './model-utils';
 import { entityTick, fblock, SupportData } from './physics';
@@ -61,21 +61,8 @@ function forceBlock(s: GameState, pos: Point, tile: Tile): GameAnimation[] {
 
 function getDoorPassAnim(s: GameState, move: MotiveMove): GameAnimation[] | undefined {
   const tileAt = tileOfGameState(s, s.player.pos);
-  if (move == 'down' && tileAt.t == 'door') {
-    const newLevel = tileAt.destinationLevel;
-    const oldLevel = s.currentLevel;
-    const destTiles = pointMapEntries(s.levels[newLevel].initOverlay);
-    const reciprocalDoor = destTiles.find(({ loc, value }) => value.t == 'door' && value.destinationLevel == oldLevel);
-    let newPosition;
-    if (reciprocalDoor == undefined) {
-      console.error(`couldn't find reciprocal door`);
-      newPosition = { x: 0, y: 0 };
-    }
-    else {
-      newPosition = reciprocalDoor.loc;
-    }
-    return [{ t: 'ChangeLevelAnimation', newLevel, oldLevel, newPosition }];
-  }
+  if (move == 'down' && tileAt.t == 'door')
+    return [{ t: 'ExitLevelAnimation', destinationLevel: tileAt.destinationLevel }];
   else
     return undefined;
 }

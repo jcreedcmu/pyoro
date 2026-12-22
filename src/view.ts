@@ -10,8 +10,7 @@ import { apply_to_rect } from './lib/se2-extra';
 import { Rect } from './core/lib/types';
 import { DEBUG } from './debug';
 import { renderIfaceAnims, show_empty_tile_override, tileOfState } from './model';
-import { gameStateAtFrame } from './animation';
-import { isGameAnimation } from './animation-types';
+import { drawnGameState } from './animation';
 import { IfaceState, MainState } from './state';
 import { Combo, GameState, getBoundRect, getCurrentLevel, getCurrentLevelData } from './core/game-state';
 import { getTestState } from './test-state';
@@ -497,6 +496,8 @@ export function drawView(fv: FView, state: MainState): void {
       anim: state.anim,
       effects: state.effects,
       game: gameState,
+      levels: state.levels,
+      currentLevel: state.currentLevel,
       iface: state.iface,
       modals: {},
     }
@@ -509,7 +510,9 @@ export function drawView(fv: FView, state: MainState): void {
         settings: state.settings,
         nonVisibleState: state.nonVisibleState,
         iface: renderIfaceAnims(ams.animator.anims, ams.frame, state),
-        game: gameStateAtFrame(state.game, ams.animator.anims.filter(isGameAnimation), ams.frame),
+        game: drawnGameState(state, ams.animator.anims, ams.frame),
+        levels: state.levels,
+        currentLevel: state.currentLevel,
         anim: state.anim, // Hmm, it's not 100% clear to me why I need this to be non-null
         effects: [],
         modals: {},

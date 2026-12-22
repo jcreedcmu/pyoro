@@ -1,5 +1,6 @@
 import { RenameLevelData } from './rename-level';
 import { GameState } from './core/game-state';
+import { LevelData } from './core/level';
 import { Point } from './core/lib/point';
 import { SE2 } from './lib/se2';
 import { Dict } from './core/lib/types';
@@ -56,6 +57,13 @@ export type ModalDialogs = {
 export type MainState = {
   settings: SettingsState,
   game: GameState,
+  /**
+   * All levels by name. The entry for the level being played may be
+   * stale; `game.levelData` holds its up-to-date data.
+   */
+  levels: Record<string, LevelData>,
+  /** The name of the level being played. */
+  currentLevel: string,
   iface: IfaceState,
   anim: AnimState | null,
   effects: Effect[],

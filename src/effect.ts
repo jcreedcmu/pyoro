@@ -3,6 +3,7 @@ import { FRAME_DURATION_MS } from './constants';
 import { LevelData } from './core/level';
 import { logger } from './debug';
 import { getAllLevels } from './model';
+import { allLevelsOf } from './levels';
 import { getSoundService, setMusicVolume, setSfxVolume, startAudio } from './sound';
 import { MainState, State } from './state';
 import { Effect, SoundEffect } from './effect-types';
@@ -16,7 +17,7 @@ export function doEffect(state: State, dispatch: Dispatch, effect: Effect) {
           setTimeout(() => { dispatch({ t: 'nextFrame' }); }, FRAME_DURATION_MS);
           break;
         case 'saveOverlay':
-          const levels: Record<string, LevelData> = getAllLevels(mstate.game);
+          const levels: Record<string, LevelData> = getAllLevels(allLevelsOf(mstate));
           const req = new Request('/save', {
             method: 'POST',
             body: JSON.stringify(levels),

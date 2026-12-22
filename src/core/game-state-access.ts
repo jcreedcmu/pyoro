@@ -1,41 +1,15 @@
 import { produce } from 'immer';
 import { EntityState, MobileId } from './entity';
-import { DynamicLayer, isEmptyTile, pointMapEntries, putDynamicTile } from './layer';
-import { emptyLevelData, mkLevel } from './level';
+import { DynamicLayer } from './layer';
+import { LevelData, mkLevel } from './level';
 import { Point } from './lib/point';
 import { isUnbreathable, itemTimeLimit } from './model-utils';
-import { GameState, getBoundRect, getCurrentLevelData, init_player } from './game-state';
+import { GameState, init_player } from './game-state';
 import { Item } from './types';
-import { boundBrect, pointInBrect } from './util';
 import { tileOfGameState } from './board';
 
 export function setOverlay(state: GameState, overlay: DynamicLayer): GameState {
-  return produce(state, s => { s.currentLevelState.overlay = overlay; });
-}
-
-export function setCurrentLevel(state: GameState, levelName: string): GameState {
-  if (state.levels[levelName] == undefined) {
-    state = produce(state, s => {
-      s.levels[levelName] = emptyLevelData();
-    });
-  }
-
-  const newLevel = mkLevel(state.levels[levelName]);
-  return produce(state, s => {
-    s.currentLevel = levelName;
-    s.currentLevelState = newLevel;
-  });
-}
-
-/**
- * Imperatively update the bounding rect of the current level to include p.
- * This is an idempotent operation.
- */
-export function expandBoundRect(state: GameState, p: Point): void {
-  const brect = getBoundRect(state);
-  if (!pointInBrect(p, brect)) {
-    state.levels[state.currentLevel].boundRect = boundBrect([brect.min, brect.max, p]);
-  }
+  return produce(state, s => { s.level.overlay = overlay; });
 }
 
 /**
@@ -46,7 +20,7 @@ export function expandBoundRect(state: GameState, p: Point): void {
  * Sea and Sky. This is discussed a little in DESIGN.md.
  */
 export function resetRoom(state: GameState): GameState {
-  const newLevelState = mkLevel(state.levels[state.currentLevel])
+  const newLevelState = mkLevel(state.levelData)
   state = setOverlay(state, { tiles: {} });
 
   const last_save = state.lastSave;
@@ -55,31 +29,31 @@ export function resetRoom(state: GameState): GameState {
   });
   return produce(state, s => {
     s.inventory = {};
-    s.currentLevelState = newLevelState;
+    s.level = newLevelState;
     s.player = newPlayer;
     s.time = 0;
   });
 }
 
 export function setMobileById(state: GameState, id: MobileId, es: EntityState): GameState {
-  const ix = state.currentLevelState.entities.findIndex(x => x.id == id);
+  const ix = state.level.entities.findIndex(x => x.id == id);
   if (ix == -1) {
     console.error(`entity with id ${id} not found`);
     return state;
   }
   return produce(state, s => {
-    s.currentLevelState.entities[ix] = es;
+    s.level.entities[ix] = es;
   });
 }
 
 export function deleteMobile(state: GameState, id: MobileId): GameState {
-  const ix = state.currentLevelState.entities.findIndex(x => x.id == id);
+  const ix = state.level.entities.findIndex(x => x.id == id);
   if (ix == -1) {
     console.error(`entity with id ${id} not found`);
     return state;
   }
   return produce(state, s => {
-    s.currentLevelState.entities.splice(ix, 1);
+    s.level.entities.splice(ix, 1);
   });
 }
 
@@ -108,59 +82,17 @@ export function adjustOxygen(state: GameState): GameState {
   return state;
 }
 
-// Undefined behavior if dst is a level that already exists. The UI
-// should prevent that.
-export function renameLevel(state: GameState, src: string, dst: string): GameState {
-  type Rewrite = { level: string, loc: Point };
-
-  // Handle trivial nonrenaming case
-  if (src == dst) return state;
-
-  // find doors to rewrite
-  const rewrites: Rewrite[] = [];
-  for (const [k, v] of Object.entries(state.levels)) {
-    for (const e of pointMapEntries(v.initOverlay)) {
-      if (e.value.t == 'door') {
-        if (e.value.destinationLevel == src) {
-          rewrites.push({ level: k, loc: e.loc });
-        }
-      }
-    }
-  }
-
-  // rewrite all doors
-  state = produce(state, s => {
-    for (const p of rewrites) {
-      putDynamicTile(s.levels[p.level].initOverlay, p.loc,
-        { t: 'door', destinationLevel: dst });
-    }
-  });
-
-  // swing entire level over to new name
-  state = produce(state, s => {
-    s.levels[dst] = state.levels[src];
-    delete s.levels[src];
-  });
-
-  // refresh current level if necessary
-  if (state.currentLevel == src) {
-    state = produce(state, s => {
-      s.currentLevel = dst;
-    });
-    state = setCurrentLevel(state, dst);
-  }
-
-  return state;
-}
-
-// Change bounds of current level to be the tightest they can be to
-// contain all the tiles of the level.
-export function cropLevel(state: GameState): GameState {
-  const entries = pointMapEntries(getCurrentLevelData(state).initOverlay);
-  const newRect = boundBrect(entries.flatMap(({ loc, value }) =>
-    isEmptyTile(value) ? [] : [loc])
-  );
+/**
+ * Enter a level, placing the player at `pos`. The player keeps their
+ * inventory and everything else about their state.
+ */
+export function enterLevel(state: GameState, levelData: LevelData, pos: Point): GameState {
+  const level = mkLevel(levelData);
   return produce(state, s => {
-    s.levels[state.currentLevel].boundRect = newRect;
+    s.level = level;
+    s.levelData = levelData;
+    s.player.pos = pos;
+    s.player.combo = undefined;
+    s.lastSave = pos;
   });
 }

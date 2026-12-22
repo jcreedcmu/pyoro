@@ -1,9 +1,9 @@
 import { produce } from 'immer';
-import { deleteMobile, resetRoom, setCurrentLevel, setMobileById, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
+import { deleteMobile, resetRoom, setMobileById, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
 import { emptyTile, putDynamicTile, putTileInDynamicLayer, tileEq } from './layer';
 import { vsub } from './lib/point';
 import { itemTimeLimit } from './model-utils';
-import { GameState, getCurrentLevel, getCurrentLevelData, getMobileById, getOverlay, computeCombo } from './game-state';
+import { GameState, getCurrentLevel, getMobileById, getOverlay, computeCombo } from './game-state';
 import { dynamicTileOfGameState, tileOfGameState } from './board';
 import { GameAnimation } from './animation-types';
 
@@ -80,16 +80,9 @@ export function applyGameAnimation(a: GameAnimation, state: GameState): GameStat
         getCurrentLevel(s).busState[a.bus] = !oldBusState;
       });
     }
-    case 'ChangeLevelAnimation': {
-      const newLevelState = setCurrentLevel(state, a.newLevel);
-      const newBusState = getCurrentLevelData(newLevelState).busState;
-      return produce(newLevelState, s => {
-        getCurrentLevel(s).busState = newBusState;
-        s.player.pos = a.newPosition;
-        s.lastSave = a.newPosition;
-        s.player.combo = undefined;
-      });
-    }
+    case 'ExitLevelAnimation':
+      // Changing levels is handled outside core.
+      return state;
     case 'EntityAnimation': {
       const entity = getMobileById(state, a.id);
       if (entity == undefined) {

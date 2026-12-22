@@ -23,9 +23,10 @@ export type Inventory = Partial<Record<Item, number>>;
 // XXX may want to move other stuff into level state
 export type GameState = {
   player: Player,
-  currentLevelState: Level,
-  levels: Record<string, LevelData>,
-  currentLevel: string,
+  /** The level being played, in flight. */
+  level: Level,
+  /** The data of the level being played, at rest. */
+  levelData: LevelData,
   inventory: Inventory,
   lastSave: Point,
   time: number,
@@ -43,11 +44,11 @@ export const init_player: Player = {
 };
 
 export function getCurrentLevel(state: GameState): Level {
-  return state.currentLevelState;
+  return state.level;
 }
 
 export function getCurrentLevelData(state: GameState): LevelData {
-  return state.levels[state.currentLevel];
+  return state.levelData;
 }
 
 export function getBoundRect(state: GameState): Brect {
@@ -63,7 +64,7 @@ export function getOverlay(state: GameState): DynamicLayer {
 }
 
 export function getMobileById(state: GameState, id: MobileId): EntityState | undefined {
-  return state.currentLevelState.entities.find(x => x.id == id);
+  return state.level.entities.find(x => x.id == id);
 }
 
 export function computeCombo(c: Combo, motion: Point): Combo {

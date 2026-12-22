@@ -116,20 +116,20 @@ function showsLevelPicker(state: MainState): boolean {
 function renderLevelPicker(state: MainState, dispatch: Dispatch): JSX.Element | undefined {
   if (!showsLevelPicker(state))
     return undefined;
-  const options = Object.keys(state.game.levels).sort().map(level => {
+  const options = Object.keys(state.levels).sort().map(level => {
     return <option value={level}>{level}</option>;
   });
   const onChange: React.ChangeEventHandler<HTMLSelectElement> = e => {
     dispatch({ t: 'setCurrentLevel', name: e.currentTarget.value });
   };
   return <div className="level-picker">
-    <select onChange={onChange} value={state.game.currentLevel}>{options}</select>
+    <select onChange={onChange} value={state.currentLevel}>{options}</select>
     <input onKeyDown={(e) => {
       if (e.code == 'Enter') {
         dispatch({ t: 'setCurrentLevel', name: e.currentTarget.value });
       }
     }} ></input>
-    <button onMouseDown={e => dispatch({ t: 'openRenameLevel', src: state.game.currentLevel })}>Rename</button>
+    <button onMouseDown={e => dispatch({ t: 'openRenameLevel', src: state.currentLevel })}>Rename</button>
     <button style={{ marginLeft: '1em' }} onMouseDown={e => dispatch({ t: 'cropLevel', })}>Crop</button>
   </div>;
 }
@@ -373,7 +373,7 @@ export function MainComp(props: { state: MainState, assets: Assets, dispatch: Di
     bottom: showsLevelPicker(state) ? '3.5em' : '0',
   };
 
-  const renameLevelModal = state.modals.renameLevel ? <RenameLevel dispatch={dispatch} data={state.modals.renameLevel} levels={Object.keys(state.game.levels)} /> : undefined;
+  const renameLevelModal = state.modals.renameLevel ? <RenameLevel dispatch={dispatch} data={state.modals.renameLevel} levels={Object.keys(state.levels)} /> : undefined;
 
   // The window divides into bands, top to bottom, and the play band
   // takes whatever the fixed ones leave. On a touch device that is all

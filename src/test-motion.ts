@@ -29,11 +29,8 @@ export type MotionTest = {
 
 export function testInitialGameState(levelName: string): GameState {
   return {
-    currentLevelState: mkLevel(allLevels[levelName]),
-    levels: {
-      start: allLevels[levelName],
-    },
-    currentLevel: 'start',
+    level: mkLevel(allLevels[levelName]),
+    levelData: allLevels[levelName],
     inventory: { teal_fruit: undefined, },
     lastSave: allLevels[levelName].playerStart,
     player: { ...init_player, pos: allLevels[levelName].playerStart },

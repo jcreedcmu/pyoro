@@ -5,10 +5,11 @@ import { vlerp, vscale } from './core/lib/point';
 import { compose, translate } from './lib/se2';
 import { IfaceState, MainState } from './state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
-import { Animation } from './animation-types';
+import { Animation, isGameAnimation } from './animation-types';
 import { GameAnimation } from './core/animation-types';
 import { applyGameAnimation } from './core/game-animation';
-import { setMobileById } from './core/game-state-access';
+import { enterLevel, setMobileById } from './core/game-state-access';
+import { levelDataOf } from './levels';
 import { GameState, getMobileById, getOverlay } from './core/game-state';
 import { putTileInDynamicLayer } from './core/layer';
 
@@ -108,6 +109,9 @@ export function applyIfaceAnimation(a: Animation, state: MainState, frc: number 
     case 'LateGenericMoveAnimation': {
       return iface;
     }
+    case 'ExitLevelAnimation': {
+      return iface;
+    }
   }
 }
 
@@ -125,6 +129,7 @@ export function uiDuration(a: Animation): number {
     case 'ButtonToggleAnimation': return 1;
     case 'BusButtonToggleAnimation': return 1;
     case 'ChangeLevelAnimation': return CHANGE_ROOM_FRAMES;
+    case 'ExitLevelAnimation': return 1;
     case 'EntityAnimation': return MOVE_FRAMES;
     case 'EntityDeathAnimation': return MOVE_FRAMES;
     case 'EarlyGenericMoveAnimation': return 1;
@@ -151,7 +156,7 @@ function switchFrame(a: GameAnimation): number {
     case 'SpendCoinAnimation': return 0;
     case 'ButtonToggleAnimation': return 0;
     case 'BusButtonToggleAnimation': return 0;
-    case 'ChangeLevelAnimation': return CHANGE_ROOM_FADE_OUT;
+    case 'ExitLevelAnimation': return 0;
     case 'EntityAnimation': return MOVE_FRAMES;
     case 'EntityDeathAnimation': return 0.75 * MOVE_FRAMES;
     case 'EarlyGenericMoveAnimation': return 0;
@@ -218,4 +223,20 @@ export function gameStateAtFrame(prev: GameState, anims: GameAnimation[], frame:
       : showInProgress(a, s, prev, frame / uiDuration(a));
   }
   return s;
+}
+
+/**
+ * The game state to draw at a frame of a move's animations, including
+ * any change of level.
+ * @param s The state before the move
+ * @param anims The move's animations
+ * @param frame The number of frames since the animations started
+ */
+export function drawnGameState(s: MainState, anims: Animation[], frame: number): GameState {
+  let game = gameStateAtFrame(s.game, anims.filter(isGameAnimation), frame);
+  for (const a of anims) {
+    if (a.t == 'ChangeLevelAnimation' && frame >= CHANGE_ROOM_FADE_OUT)
+      game = enterLevel(game, levelDataOf(s, a.newLevel), a.newPosition);
+  }
+  return game;
 }

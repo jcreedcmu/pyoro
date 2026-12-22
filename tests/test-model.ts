@@ -100,7 +100,7 @@ describe('getAllLevels', () => {
         playerStart: { x: 0, y: 0 },
       }
     };
-    expect(getAllLevels(s)).toEqual(expected1);
+    expect(getAllLevels({ start: s.levelData })).toEqual(expected1);
     s = _putTileInGameStateInitOverlay(s, { x: 0, y: 2 }, dynamicOfTile(boxTile())); // add some box
     s = _putTileInGameStateInitOverlay(s, { x: 0, y: 0 }, dynamicOfTile(emptyTile())); // add another spurious empty
     const expected2: Record<string, LevelData> = {
@@ -111,6 +111,6 @@ describe('getAllLevels', () => {
         playerStart: { x: 0, y: 0 },
       }
     };
-    expect(getAllLevels(s)).toEqual(expected2);
+    expect(getAllLevels({ start: s.levelData })).toEqual(expected2);
   });
 });

@@ -24,7 +24,7 @@ export type GameAnimation =
   | { t: 'SpendCoinAnimation', pos: Point }
   | { t: 'ButtonToggleAnimation', pos: Point }
   | { t: 'BusButtonToggleAnimation', bus: Bus }
-  | { t: 'ChangeLevelAnimation', oldLevel: string, newLevel: string, newPosition: Point }
+  | { t: 'ExitLevelAnimation', destinationLevel: string }
   | {
     t: 'EntityAnimation',
     id: MobileId,

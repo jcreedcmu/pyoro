@@ -7,11 +7,18 @@ export type IfaceOnlyAnimation =
   | { t: 'RecenterAnimation' }
   ;
 
-/** Any animation the UI presents: a game animation or an interface-only one. */
-export type Animation = GameAnimation | IfaceOnlyAnimation;
+/**
+ * A change of the level being played. The UI produces one when core
+ * reports an `ExitLevelAnimation`.
+ */
+export type ChangeLevelAnimation =
+  { t: 'ChangeLevelAnimation', newLevel: string, newPosition: Point };
+
+/** Any animation the UI presents. */
+export type Animation = GameAnimation | IfaceOnlyAnimation | ChangeLevelAnimation;
 
 export function isGameAnimation(a: Animation): a is GameAnimation {
-  return a.t != 'ViewPortAnimation' && a.t != 'RecenterAnimation';
+  return a.t != 'ViewPortAnimation' && a.t != 'RecenterAnimation' && a.t != 'ChangeLevelAnimation';
 }
 
 /**

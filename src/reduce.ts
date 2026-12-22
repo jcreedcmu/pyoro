@@ -2,7 +2,7 @@ import { produce } from 'immer';
 import { Action } from './action';
 import { editTiles } from './constants';
 import { clampCamera } from './camera';
-import { cropLevel, renameLevel, setCurrentLevel } from './core/game-state-access';
+import { changeLevel, cropLevel, renameLevel, setCurrentLevel } from './levels';
 import { getMouseCache, setMouseCache } from './main-state-access';
 import { putDynamicTile, weakTileEq } from './core/layer';
 import { logger } from './debug';
@@ -17,7 +17,7 @@ import { getFieldTiles } from './transforms';
 import { canvasPointOfClientPoint, wpoint_of_vd } from './view';
 import { mkLevel } from './core/level';
 import { mod } from './core/util';
-import { getCurrentLevelData, getInitOverlay } from './core/game-state';
+import { getInitOverlay } from './core/game-state';
 import { tileOfGameState } from './core/board';
 import { isGameAnimation, Animation } from './animation-types';
 import { Command } from './key-bindable';
@@ -106,15 +106,22 @@ function reduceMove(s: MainState, move: Move): MainState {
 }
 
 function resolveAllAnimations(s: MainState, anims: Animation[]): MainState {
-  return {
+  let resolved: MainState = {
     settings: s.settings,
     nonVisibleState: s.nonVisibleState,
     iface: renderIfaceAnims(anims, 'complete', s),
     game: renderGameAnims(anims.filter(isGameAnimation), s.game),
+    levels: s.levels,
+    currentLevel: s.currentLevel,
     anim: null,
     effects: [],
     modals: s.modals,
   };
+  for (const a of anims) {
+    if (a.t == 'ChangeLevelAnimation')
+      resolved = changeLevel(resolved, a.newLevel, a.newPosition);
+  }
+  return resolved;
 }
 
 export function reduceMain(s: MainState, a: Action): MainState {
@@ -249,14 +256,7 @@ export function reduceMain(s: MainState, a: Action): MainState {
       }
     });
     case 'setCurrentLevel':
-      const newGameState = produce(setCurrentLevel(s.game, a.name), s => {
-        const start = getCurrentLevelData(s).playerStart;
-        s.player.pos = start;
-        s.lastSave = start;
-      });
-      return produce(s, s => {
-        s.game = newGameState;
-      });
+      return setCurrentLevel(s, a.name);
     case 'setField':
       return runSetter(a.setter, s);
     case 'testToolsAction': {
@@ -284,17 +284,11 @@ export function reduceMain(s: MainState, a: Action): MainState {
         s.modals.renameLevel = { src: a.src };
       });
     case 'doRename': {
-      const newGame = renameLevel(s.game, a.src, a.dst);
-      return produce(s, s => {
-        s.game = newGame;
+      return produce(renameLevel(s, a.src, a.dst), s => {
         s.modals = {};
       });
     }
-    case 'cropLevel': {
-      const newGame = cropLevel(s.game);
-      return produce(s, s => {
-        s.game = newGame;
-      });
-    }
+    case 'cropLevel':
+      return cropLevel(s);
   }
 }

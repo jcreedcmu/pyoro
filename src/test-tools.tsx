@@ -4,6 +4,7 @@ import { MotionTest, MotionTestAssertion, motionTestResult, MotionTestStep, moti
 import { produce } from 'immer';
 import { mod } from './core/util';
 import { Level, LevelData } from './core/level';
+import { levelDataOf } from './levels';
 
 export type Action =
   | { t: 'prevTest' }
@@ -13,7 +14,7 @@ export type Action =
   ;
 
 function getCurrentTestLevel(state: MainState, tts: TestToolState): LevelData {
-  return state.game.levels[motionTestSuite[tts.testIx].levelName];
+  return levelDataOf(state, motionTestSuite[tts.testIx].levelName);
 }
 
 function getCurrentTest(tts: TestToolState): MotionTest {
