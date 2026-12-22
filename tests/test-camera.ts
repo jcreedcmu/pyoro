@@ -2,7 +2,7 @@ import {
   cameraScaleOfZoom, cameraZoomOfWorldFromView, centeredWorldFromView,
   DEFAULT_TILES_VISIBLE_X, defaultCameraZoom
 } from '../src/camera';
-import { NUM_TILES, TILE_SIZE } from '../src/core/constants';
+import { NUM_TILES, TILE_SIZE } from '../src/constants';
 import { Point } from '../src/core/lib/point';
 import { apply, inverse, SE2 } from '../src/lib/se2';
 

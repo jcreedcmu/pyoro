@@ -1,6 +1,6 @@
 import { produce } from 'immer';
 import { Action } from './action';
-import { editTiles } from './core/constants';
+import { editTiles } from './constants';
 import { clampCamera } from './camera';
 import { cropLevel, renameLevel, setCurrentLevel } from './core/game-state-access';
 import { getMouseCache, setMouseCache } from './main-state-access';
@@ -11,7 +11,8 @@ import { renderGameAnims } from './core/game-animation';
 import { runSetter } from './optic';
 import { MainState } from './state';
 import * as testTools from './test-tools';
-import { DynamicTile, Move, Tile } from './core/types';
+import { DynamicTile, Tile } from './core/types';
+import { Move } from './types';
 import { getFieldTiles } from './transforms';
 import { canvasPointOfClientPoint, wpoint_of_vd } from './view';
 import { mkLevel } from './core/level';

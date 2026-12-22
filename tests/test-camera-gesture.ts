@@ -3,7 +3,7 @@ import {
   cameraCenter, cameraZoomOfWorldFromView, centeredWorldFromView, clampCamera,
   DEFAULT_TILES_VISIBLE_X, MAX_CAMERA_ZOOM, MIN_CAMERA_ZOOM
 } from '../src/camera';
-import { NUM_TILES } from '../src/core/constants';
+import { NUM_TILES } from '../src/constants';
 import { initMainState } from '../src/init-state';
 import { Point } from '../src/core/lib/point';
 import { apply, compose, inverse, SE2 } from '../src/lib/se2';

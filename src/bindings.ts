@@ -1,6 +1,6 @@
 import { Action } from './action';
 import { Dict } from "./core/lib/types";
-import { Move } from "./core/types";
+import { Move } from "./types";
 import { mapValues } from "./core/util";
 import { KeyBindableAction, Command, KeyBindableToolState, ExternalKeyBind } from './key-bindable';
 

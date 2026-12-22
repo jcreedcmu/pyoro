@@ -1,4 +1,4 @@
-import { NUM_TILES, SCALE, TILE_SIZE } from '../src/core/constants';
+import { NUM_TILES, SCALE, TILE_SIZE } from '../src/constants';
 import { Point } from '../src/core/lib/point';
 import { Rect } from '../src/core/lib/types';
 import { canvasPointOfClientPoint, fieldRectInCss, resizeView } from '../src/view';

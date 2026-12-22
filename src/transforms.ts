@@ -1,4 +1,4 @@
-import { NUM_TILES, SCALE, TILE_SIZE } from './core/constants';
+import { NUM_TILES, SCALE, TILE_SIZE } from './constants';
 import { Point, vdiag, vlerp, vm } from './core/lib/point';
 import { compose, inverse, mkSE2, SE2 } from './lib/se2';
 import { IfaceState } from './state';

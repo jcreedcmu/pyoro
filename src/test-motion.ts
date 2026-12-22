@@ -1,4 +1,5 @@
-import { Facing, Move, PlayerSprite } from './core/types';
+import { Facing, PlayerSprite } from './core/types';
+import { Move } from './types';
 import { animateMove } from './model';
 import { renderGameAnims } from './core/game-animation';
 import { isGameAnimation } from './animation-types';

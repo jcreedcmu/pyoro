@@ -1,5 +1,5 @@
 import { Dispatch } from './action';
-import { FRAME_DURATION_MS } from './core/constants';
+import { FRAME_DURATION_MS } from './constants';
 import { LevelData } from './core/level';
 import { logger } from './debug';
 import { getAllLevels } from './model';

@@ -1,7 +1,7 @@
 import { produce } from 'immer';
 import { applyIfaceAnimation, uiDuration } from './animation';
 import { cameraZoomOfWorldFromView } from './camera';
-import { editTiles, rotateTile, tools } from './core/constants';
+import { editTiles, rotateTile, tools } from './constants';
 import { expandBoundRect } from './core/game-state-access';
 import { setWorldFromView } from './main-state-access';
 import { DynamicLayer, dynamicOfTile, emptyTile, isEmptyTile, putDynamicTile, removeDynamicTile } from './core/layer';
@@ -11,7 +11,8 @@ import { apply, composen, inverse, translate } from './lib/se2';
 import { IfaceState, MainState, ModifyPanelState, ToolState } from "./state";
 import { GameState, getCurrentLevelData, getInitOverlay, getOverlay } from "./core/game-state";
 import { getCanvasFromView, getFieldTiles, getWorldFromView, getWorldFromViewTiles } from './transforms';
-import { DynamicTile, Move, Tile, Tool } from './core/types';
+import { DynamicTile, Tile } from './core/types';
+import { Move, Tool } from './types';
 import { mapValues, max } from './core/util';
 import { dynamicTileOfGameState, tileOfGameState } from './core/board';
 import { Animator, IfaceOnlyAnimation, Animation } from './animation-types';

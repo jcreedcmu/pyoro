@@ -5,7 +5,7 @@ import { Point, vadd, vplus } from './lib/point';
 import { entityAtPoint, ForcedBlock, ForceType, getItem, isDeadly, isSupportedInStateExcluding } from './model-utils';
 import { entityTick, fblock, SupportData } from './physics';
 import { GameState, Player, getCurrentLevel } from "./game-state";
-import { Facing, MotiveMove, Move, PlayerSprite, Tile } from './types';
+import { Facing, MotiveMove, PlayerSprite, Tile } from './types';
 import { clamp } from './util';
 import { EntityId, entityWeight, eqEntityId } from './entity';
 import { tileOfGameState } from './board';
@@ -59,7 +59,7 @@ function forceBlock(s: GameState, pos: Point, tile: Tile): GameAnimation[] {
   }
 }
 
-function getDoorPassAnim(s: GameState, move: Move): GameAnimation[] | undefined {
+function getDoorPassAnim(s: GameState, move: MotiveMove): GameAnimation[] | undefined {
   const tileAt = tileOfGameState(s, s.player.pos);
   if (move == 'down' && tileAt.t == 'door') {
     const newLevel = tileAt.destinationLevel;

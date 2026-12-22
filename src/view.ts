@@ -1,5 +1,6 @@
 import { produce } from 'immer';
-import { COMBO_THRESHOLD, editTiles, guiData, NUM_INVENTORY_ITEMS, NUM_TILES, rotateTile, SCALE, TILE_SIZE, tools } from './core/constants';
+import { COMBO_THRESHOLD } from './core/constants';
+import { editTiles, guiData, NUM_INVENTORY_ITEMS, NUM_TILES, rotateTile, SCALE, TILE_SIZE, tools } from './constants';
 import { isToolbarActive } from './main-state-access';
 import { emptyTile, getItem, PointMap, putItem } from './core/layer';
 import { fillRect, fillText, pathRect, strokeRect } from './lib/dutil';
@@ -15,7 +16,8 @@ import { IfaceState, MainState } from './state';
 import { Combo, GameState, getBoundRect, getCurrentLevel, getCurrentLevelData } from './core/game-state';
 import { getTestState } from './test-state';
 import { getCanvasFromWorld, getWorldFromCanvas, getWorldFromView } from './transforms';
-import { Item, PlayerSprite, Tile, ToolTile } from './core/types';
+import { Item, PlayerSprite, Tile } from './core/types';
+import { ToolTile } from './types';
 import * as u from './core/util';
 import { rgba } from './core/util';
 import { MobileType } from './core/entity';

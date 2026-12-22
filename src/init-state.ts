@@ -1,6 +1,6 @@
 import { initBindings } from "./bindings";
 import { centeredWorldFromView, defaultCameraZoom } from "./camera";
-import { NUM_TILES } from "./core/constants";
+import { NUM_TILES } from "./constants";
 import { mkLevel } from "./core/level";
 import { allLevels } from "./level-data";
 import { MainState, SettingsState, State } from "./state";

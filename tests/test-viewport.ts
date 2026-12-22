@@ -1,7 +1,7 @@
 import { produce } from 'immer';
 import { applyIfaceAnimation } from '../src/animation';
 import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from '../src/camera';
-import { NUM_TILES } from '../src/core/constants';
+import { NUM_TILES } from '../src/constants';
 import { initMainState } from '../src/init-state';
 import { Point, vplus } from '../src/core/lib/point';
 import { apply, inverse, mkSE2 } from '../src/lib/se2';

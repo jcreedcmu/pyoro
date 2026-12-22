@@ -114,14 +114,6 @@ export type MotiveMove =
   | 'up-right'
   ;
 
-/** A more general move than {@link MotiveMove} which includes
- * resetting the level or other UI actions. */
-export type Move =
-  | MotiveMove
-  | 'reset'
-  | 'recenter'
-  ;
-
 /** A direction the player can be facing. */
 export type Facing =
   | 'left'
@@ -138,19 +130,4 @@ export type PlayerSprite =
   | 'player_dead'
   | 'player_crouch'
   | 'player_run'
-  ;
-
-/** Level editor tool choice. */
-export type Tool =
-  | 'play_tool'
-  | 'hand_tool'
-  | 'pencil_tool'
-  | 'modify_tool'
-  | 'test_tool'
-  ;
-
-/** A state of a tool button in the editor UI. */
-export type ToolTile =
-  | `${Tool}_inactive`
-  | `${Tool}_active`
   ;
