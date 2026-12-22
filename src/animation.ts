@@ -6,6 +6,7 @@ import { compose, translate } from './lib/se2';
 import { IfaceState, MainState } from './state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
 import { Animation } from './animation-types';
+import { SoundEffect } from './effect-types';
 import { GameAnimation } from './core/animation-types';
 import { applyGameAnimation } from './core/game-animation';
 import { setMobileById } from './core/game-state-access';
@@ -208,4 +209,13 @@ export function gameStateAtFrame(prev: GameState, anims: GameAnimation[], frame:
       : showInProgress(a, s, prev, frame / uiDuration(a));
   }
   return s;
+}
+
+/**
+ * The sound effects to play when a move's animations finish. Only a
+ * step by the player makes a sound; recentering, resetting and
+ * completing a level are silent.
+ */
+export function soundsOfAnimations(anims: Animation[]): SoundEffect[] {
+  return anims.some(a => a.t == 'PlayerAnimation') ? [{ t: 'click' }] : [];
 }

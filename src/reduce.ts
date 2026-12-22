@@ -8,6 +8,7 @@ import { putDynamicTile, weakTileEq } from './core/layer';
 import { logger } from './debug';
 import { animator_for_move, handle_toolbar_mousedown, handle_world_drag, handle_world_mousedown, renderIfaceAnims } from './model';
 import { renderGameAnims } from './core/game-animation';
+import { soundsOfAnimations } from './animation';
 import { runSetter } from './optic';
 import { MainState } from './state';
 import * as testTools from './test-tools';
@@ -147,7 +148,8 @@ export function reduceMain(s: MainState, a: Action): MainState {
       }
       if (ams.animator.dur == ams.frame + 1) {
         return produce(resolveAllAnimations(s, ams.animator.anims), s => {
-          s.effects.push({ t: 'soundEffect', sound: { t: 'click' } });
+          for (const sound of soundsOfAnimations(ams.animator.anims))
+            s.effects.push({ t: 'soundEffect', sound });
         });
       }
       else {
