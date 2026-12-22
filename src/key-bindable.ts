@@ -1,4 +1,4 @@
-import { Move } from './types';
+import { Move } from './core/types';
 
 export type Command =
   | 'prevEditTile'

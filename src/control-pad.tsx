@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Dispatch } from './action';
-import { ControlPadSetting } from './core/state';
+import { ControlPadSetting } from './state';
 import { TouchButton } from './touch-button';
 import { Move } from './core/types';
 

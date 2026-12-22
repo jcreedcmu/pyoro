@@ -1,4 +1,4 @@
-import { Point, vm, vm2, vm3 } from "./point";
+import { Point, vm, vm2, vm3 } from "../core/lib/point";
 
 export type SE2 = {
   scale: Point,

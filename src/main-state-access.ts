@@ -1,5 +1,5 @@
 import { produce } from 'immer';
-import { Point } from './lib/point';
+import { Point } from './core/lib/point';
 import { SE2 } from './lib/se2';
 import { IfaceState, MainState } from './state';
 

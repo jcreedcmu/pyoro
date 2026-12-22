@@ -1,12 +1,12 @@
 import { produce } from 'immer';
 import { setWorldFromView } from './main-state-access';
 import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from './camera';
-import { vscale } from './lib/point';
+import { vscale } from './core/lib/point';
 import { compose, translate } from './lib/se2';
 import { IfaceState, MainState } from './state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
-import { Animation } from './animation-types';
-import { CHANGE_ROOM_FADE_OUT, CHANGE_ROOM_FRAMES, CHANGE_ROOM_HOLD, DEATH_FADE_OUT, DEATH_FRAMES, DEATH_HOLD, duration } from './game-animation';
+import { Animation } from './core/animation-types';
+import { CHANGE_ROOM_FADE_OUT, CHANGE_ROOM_FRAMES, CHANGE_ROOM_HOLD, DEATH_FADE_OUT, DEATH_FRAMES, DEATH_HOLD, duration } from './core/game-animation';
 
 /** A convenience type for two perspectives on time during an animation. */
 export type Time = {

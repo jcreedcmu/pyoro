@@ -1,7 +1,7 @@
 import { Point, vdiag, vlerp, vscale, vsub } from './core/lib/point';
-import { composen, inverse, mkSE2, SE2 } from './core/lib/se2';
-import { getCanvasFromView } from './core/transforms';
-import { ViewData } from './core/view-data';
+import { composen, inverse, mkSE2, SE2 } from './lib/se2';
+import { getCanvasFromView } from './transforms';
+import { ViewData } from './view-data';
 
 /**
  * Where the pointers were, and what the camera was, when a gesture

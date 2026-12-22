@@ -1,5 +1,5 @@
 import { Level, LevelData } from "./core/level";
-import { TestToolState } from "./core/state";
+import { TestToolState } from "./state";
 import { GameState } from "./core/game-state";
 import { motionTestResult, motionTestSuite, testInitialGameState } from "./test-motion";
 

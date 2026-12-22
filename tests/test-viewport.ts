@@ -1,13 +1,13 @@
 import { produce } from 'immer';
-import { applyIfaceAnimation } from '../src/core/animation';
-import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from '../src/core/camera';
+import { applyIfaceAnimation } from '../src/animation';
+import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from '../src/camera';
 import { NUM_TILES } from '../src/core/constants';
 import { initMainState } from '../src/init-state';
 import { Point, vplus } from '../src/core/lib/point';
-import { apply, inverse, mkSE2 } from '../src/core/lib/se2';
-import { animateViewPort } from '../src/core/model';
-import { MainState } from '../src/core/state';
-import { getWorldFromViewTiles, lerpSE2 } from '../src/core/transforms';
+import { apply, inverse, mkSE2 } from '../src/lib/se2';
+import { animateViewPort } from '../src/model';
+import { MainState } from '../src/state';
+import { getWorldFromViewTiles, lerpSE2 } from '../src/transforms';
 
 const EPSILON = 1e-9;
 

@@ -1,4 +1,4 @@
-import { Point } from './lib/point';
+import { Point } from './core/lib/point';
 
 export type WidgetPoint =
   | { t: 'Toolbar', tilePoint: Point }

@@ -1,23 +1,23 @@
 import { produce } from 'immer';
 import { applyIfaceAnimation } from './animation';
-import { duration } from './game-animation';
+import { duration } from './core/game-animation';
 import { cameraZoomOfWorldFromView } from './camera';
-import { editTiles, rotateTile, tools } from './constants';
-import { expandBoundRect } from './game-state-access';
+import { editTiles, rotateTile, tools } from './core/constants';
+import { expandBoundRect } from './core/game-state-access';
 import { setWorldFromView } from './main-state-access';
-import { DynamicLayer, dynamicOfTile, emptyTile, isEmptyTile, putDynamicTile, removeDynamicTile } from './layer';
-import { LevelData } from './level';
-import { Point, vm2, vsub } from './lib/point';
+import { DynamicLayer, dynamicOfTile, emptyTile, isEmptyTile, putDynamicTile, removeDynamicTile } from './core/layer';
+import { LevelData } from './core/level';
+import { Point, vm2, vsub } from './core/lib/point';
 import { apply, composen, inverse, translate } from './lib/se2';
 import { IfaceState, MainState, ModifyPanelState, ToolState } from "./state";
-import { GameState, getCurrentLevelData, getInitOverlay, getOverlay } from "./game-state";
+import { GameState, getCurrentLevelData, getInitOverlay, getOverlay } from "./core/game-state";
 import { getCanvasFromView, getFieldTiles, getWorldFromView, getWorldFromViewTiles } from './transforms';
-import { DynamicTile, Move, Tile, Tool } from './types';
-import { mapValues, max } from './util';
-import { dynamicTileOfGameState, tileOfGameState } from './board';
-import { Animation, Animator } from './animation-types';
+import { DynamicTile, Move, Tile, Tool } from './core/types';
+import { mapValues, max } from './core/util';
+import { dynamicTileOfGameState, tileOfGameState } from './core/board';
+import { Animation, Animator } from './core/animation-types';
 import { ViewData, WidgetPoint } from './view-data';
-import { animateMove } from './move';
+import { animateMove } from './core/move';
 
 export function tileOfState(s: MainState, p: Point, viewIntent?: boolean): Tile {
   return tileOfGameState(s.game, p, viewIntent);

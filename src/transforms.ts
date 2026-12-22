@@ -1,8 +1,8 @@
-import { NUM_TILES, SCALE, TILE_SIZE } from './constants';
-import { Point, vdiag, vlerp, vm } from './lib/point';
+import { NUM_TILES, SCALE, TILE_SIZE } from './core/constants';
+import { Point, vdiag, vlerp, vm } from './core/lib/point';
 import { compose, inverse, mkSE2, SE2 } from './lib/se2';
 import { IfaceState } from './state';
-import { lerp } from './util';
+import { lerp } from './core/util';
 import { ViewData } from './view-data';
 
 export function getWorldFromView(state: IfaceState): SE2 {

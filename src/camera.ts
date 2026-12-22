@@ -1,5 +1,5 @@
-import { NUM_TILES, TILE_SIZE } from './constants';
-import { Point, vdiag, vm, vm2, vmn } from './lib/point';
+import { NUM_TILES, TILE_SIZE } from './core/constants';
+import { Point, vdiag, vm, vm2, vmn } from './core/lib/point';
 import { apply, mkSE2, SE2 } from './lib/se2';
 
 /**

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Dispatch } from '../action';
-import { RenameLevelData } from '../core/rename-level';
+import { RenameLevelData } from '../rename-level';
 
 export type RenameLevelProps = {
   levels: string[],

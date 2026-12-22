@@ -1,4 +1,4 @@
-import { apply, SE2 } from "../core/lib/se2";
+import { apply, SE2 } from "./se2";
 import { Point } from "../core/lib/point";
 import { vm2, vmul, vsub } from "../core/lib/point";
 import { Rect } from "../core/lib/types";

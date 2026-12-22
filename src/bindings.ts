@@ -2,7 +2,7 @@ import { Action } from './action';
 import { Dict } from "./core/lib/types";
 import { Move } from "./core/types";
 import { mapValues } from "./core/util";
-import { KeyBindableAction, Command, KeyBindableToolState, ExternalKeyBind } from './core/key-bindable';
+import { KeyBindableAction, Command, KeyBindableToolState, ExternalKeyBind } from './key-bindable';
 
 export const moveBindings: Dict<Move> = {
   'KP7': 'up-left',

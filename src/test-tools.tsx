@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { MainState, TestToolState } from './core/state';
+import { MainState, TestToolState } from './state';
 import { MotionTest, MotionTestAssertion, motionTestResult, MotionTestStep, motionTestSuite } from './test-motion';
 import { produce } from 'immer';
 import { mod } from './core/util';
