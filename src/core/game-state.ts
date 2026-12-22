@@ -15,7 +15,6 @@ export type Player = {
   pos: Point,
   combo: Combo,
   prevPos: Point,
-  posOffset?: Point, // undefined in all non-animated GameStates
   impetus: Point,
 };
 

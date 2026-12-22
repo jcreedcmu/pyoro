@@ -1,21 +1,11 @@
 import { produce } from 'immer';
 import { deleteMobile, resetRoom, setCurrentLevel, setMobileById, elapseTimeBasedItems, adjustOxygen } from './game-state-access';
 import { emptyTile, putDynamicTile, putTileInDynamicLayer, tileEq } from './layer';
-import { vlerp, vplus, vscale, vsub } from './lib/point';
+import { vsub } from './lib/point';
 import { itemTimeLimit } from './model-utils';
-import { GameState, getCurrentLevel, getCurrentLevelData, getOverlay, computeCombo } from './game-state';
+import { GameState, getCurrentLevel, getCurrentLevelData, getMobileById, getOverlay, computeCombo } from './game-state';
 import { dynamicTileOfGameState, tileOfGameState } from './board';
 import { GameAnimation } from './animation-types';
-
-export const DEATH_FADE_OUT = 2;
-export const DEATH_HOLD = 0;
-export const DEATH_FADE_IN = 2;
-export const DEATH_FRAMES = DEATH_FADE_OUT + DEATH_HOLD + DEATH_FADE_IN;
-
-export const CHANGE_ROOM_FADE_OUT = 2;
-export const CHANGE_ROOM_HOLD = 0;
-export const CHANGE_ROOM_FADE_IN = 2;
-export const CHANGE_ROOM_FRAMES = CHANGE_ROOM_FADE_OUT + CHANGE_ROOM_HOLD + CHANGE_ROOM_FADE_IN;
 
 function removeObstructions(state: GameState): GameState {
   const dyntile = dynamicTileOfGameState(state, state.player.pos);
@@ -29,49 +19,35 @@ function removeObstructions(state: GameState): GameState {
   return state;
 }
 
-export function applyGameAnimation(a: GameAnimation, state: GameState, frc: number | 'complete'): GameState {
-  const dur = duration(a);
-  const fr = frc == 'complete' ? dur : frc;
-  const t = fr / dur;
-
+/**
+ * Apply the effect of one animation to the game state.
+ */
+export function applyGameAnimation(a: GameAnimation, state: GameState): GameState {
   switch (a.t) {
-    case 'PlayerAnimation':
+    case 'PlayerAnimation': {
       const { pos, animState, impetus, flipState, dead } = a;
       return produce(state, s => {
-        s.player = {
-          dead: state.player.dead || (dead && t >= 0.75),
-          posOffset: vplus(vscale(s.player.pos, -t), vscale(pos, t)),
-          pos: s.player.pos,
-          prevPos: s.player.prevPos,
-          combo: s.player.combo,
-          oxygen: s.player.oxygen,
-          animState: animState,
-          flipState: flipState,
-          impetus: impetus
-        }
-        if (t == 1) {
-          s.time++;
-          s.player.pos = pos;
-          s.player.prevPos = state.player.pos;
-          s.player.combo = computeCombo(state.player.combo, vsub(pos, state.player.pos));
-          s.player.posOffset = undefined;
-        }
+        s.time++;
+        s.player.dead = state.player.dead || dead;
+        s.player.animState = animState;
+        s.player.flipState = flipState;
+        s.player.impetus = impetus;
+        s.player.pos = pos;
+        s.player.prevPos = state.player.pos;
+        s.player.combo = computeCombo(state.player.combo, vsub(pos, state.player.pos));
       });
+    }
     case 'MeltAnimation':
       return produce(state, s => {
-        putTileInDynamicLayer(getOverlay(s), a.pos, t > 0.5 ? emptyTile() : { t: 'broken_box' });
+        putTileInDynamicLayer(getOverlay(s), a.pos, emptyTile());
       });
     case 'ResetAnimation':
-      if (fr < DEATH_FADE_OUT)
-        return state;
-      else
-        return resetRoom(state);
+      return resetRoom(state);
     case 'SavePointChangeAnimation':
       return produce(state, s => {
-        if (t > 0.5)
-          s.lastSave = a.pos;
+        s.lastSave = a.pos;
       });
-    case 'ItemGetAnimation':
+    case 'ItemGetAnimation': {
       const itl = itemTimeLimit(a.item);
       if (itl != undefined) {
         return produce(state, s => {
@@ -85,6 +61,7 @@ export function applyGameAnimation(a: GameAnimation, state: GameState, frc: numb
           putTileInDynamicLayer(getOverlay(s), a.pos, emptyTile());
         });
       }
+    }
     case 'SpendCoinAnimation':
       return produce(state, s => {
         putTileInDynamicLayer(getOverlay(s), a.pos, emptyTile());
@@ -97,15 +74,14 @@ export function applyGameAnimation(a: GameAnimation, state: GameState, frc: numb
       return produce(state, s => {
         putTileInDynamicLayer(getOverlay(s), a.pos, tileEq(tileOfGameState(s, a.pos), { t: 'button_on' }) ? { t: 'button_off' } : { t: 'button_on' });
       });
-    case 'BusButtonToggleAnimation':
+    case 'BusButtonToggleAnimation': {
       const oldBusState = getCurrentLevel(state).busState[a.bus];
       return produce(state, s => {
         getCurrentLevel(s).busState[a.bus] = !oldBusState;
       });
-    case 'ChangeLevelAnimation':
-      if (fr < CHANGE_ROOM_FADE_OUT)
-        return state;
-      let newLevelState = setCurrentLevel(state, a.newLevel);
+    }
+    case 'ChangeLevelAnimation': {
+      const newLevelState = setCurrentLevel(state, a.newLevel);
       const newBusState = getCurrentLevelData(newLevelState).busState;
       return produce(newLevelState, s => {
         getCurrentLevel(s).busState = newBusState;
@@ -113,65 +89,33 @@ export function applyGameAnimation(a: GameAnimation, state: GameState, frc: numb
         s.lastSave = a.newPosition;
         s.player.combo = undefined;
       });
+    }
     case 'EntityAnimation': {
-      const { id, newEntity, oldEntity } = a;
-      const pos = vlerp(oldEntity.pos, newEntity.pos, t);
-      const rvent = produce(oldEntity, e => {
-        e.pos = pos;
-        if (t >= 0.75)
-          e.impetus = newEntity.impetus;
-      });
-      return setMobileById(state, id, rvent);
-    }
-    case 'EntityDeathAnimation': {
-      if (t >= 0.75) {
-        return deleteMobile(state, a.id);
+      const entity = getMobileById(state, a.id);
+      if (entity == undefined) {
+        console.error(`entity with id ${a.id} not found`);
+        return state;
       }
-      else {
-        return setMobileById(state, a.id, produce(a.oldEntity, e => {
-          e.dead = true;
-        }));
-      }
+      return setMobileById(state, a.id, produce(entity, e => {
+        e.pos = a.newEntity.pos;
+        e.impetus = a.newEntity.impetus;
+      }));
     }
-    case 'EarlyGenericMoveAnimation': {
-      if (t >= 1) {
-        state = adjustOxygen(state);
-        state = elapseTimeBasedItems(state);
-      }
-      return state;
-    }
-    case 'LateGenericMoveAnimation': {
-      if (t >= 1) {
-        state = removeObstructions(state);
-      }
-      return state;
-    }
+    case 'EntityDeathAnimation':
+      return deleteMobile(state, a.id);
+    case 'EarlyGenericMoveAnimation':
+      return elapseTimeBasedItems(adjustOxygen(state));
+    case 'LateGenericMoveAnimation':
+      return removeObstructions(state);
   }
 }
 
-
-// duration in frames
-export function duration(a: GameAnimation): number {
-  switch (a.t) {
-    case 'PlayerAnimation': return 4;
-    case 'MeltAnimation': return 2;
-    case 'ResetAnimation': return DEATH_FRAMES;
-    case 'SavePointChangeAnimation': return 2;
-    case 'ItemGetAnimation': return 2;
-    case 'SpendCoinAnimation': return 1;
-    case 'ButtonToggleAnimation': return 1;
-    case 'BusButtonToggleAnimation': return 1;
-    case 'ChangeLevelAnimation': return CHANGE_ROOM_FRAMES;
-    case 'EntityAnimation': return 4;
-    case 'EntityDeathAnimation': return 4;
-    case 'EarlyGenericMoveAnimation': return 1;
-    case 'LateGenericMoveAnimation': return 1;
-  }
-}
-
-export function renderGameAnims(anims: GameAnimation[], fr: number | 'complete', s: GameState): GameState {
+/**
+ * Apply the effects of a list of animations to the game state, in order.
+ */
+export function renderGameAnims(anims: GameAnimation[], s: GameState): GameState {
   anims.forEach(anim => {
-    s = applyGameAnimation(anim, s, fr);
+    s = applyGameAnimation(anim, s);
   });
   return s;
 }

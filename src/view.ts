@@ -4,13 +4,13 @@ import { editTiles, guiData, NUM_INVENTORY_ITEMS, NUM_TILES, rotateTile, SCALE, 
 import { isToolbarActive } from './main-state-access';
 import { emptyTile, getItem, PointMap, putItem } from './core/layer';
 import { fillRect, fillText, pathRect, strokeRect } from './lib/dutil';
-import { int, Point, vdiag, vint, vm, vm2, vplus, vscale, vsub } from './core/lib/point';
+import { int, Point, vdiag, vint, vm, vm2, vscale, vsub } from './core/lib/point';
 import { apply, compose, inverse, mkSE2 } from './lib/se2';
 import { apply_to_rect } from './lib/se2-extra';
 import { Rect } from './core/lib/types';
 import { DEBUG } from './debug';
 import { renderIfaceAnims, show_empty_tile_override, tileOfState } from './model';
-import { renderGameAnims } from './core/game-animation';
+import { gameStateAtFrame } from './animation';
 import { isGameAnimation } from './animation-types';
 import { IfaceState, MainState } from './state';
 import { Combo, GameState, getBoundRect, getCurrentLevel, getCurrentLevelData } from './core/game-state';
@@ -322,8 +322,7 @@ function drawField(fv: FView, state: MainState): void {
     player.combo != undefined && player.combo.dir.x != 0 && player.combo.rep >= COMBO_THRESHOLD) ? 'player_run' : basePlayerSprite;
 
   // draw player
-  const effectivePos = player.posOffset == undefined ? player.pos : vplus(player.pos, player.posOffset);
-  const player_rect_in_canvas = cell_rect_in_canvas(fv.vd, state.iface, effectivePos);
+  const player_rect_in_canvas = cell_rect_in_canvas(fv.vd, state.iface, player.pos);
   draw_sprite(fv, spriteLocOfPlayer(playerSprite),
     player_rect_in_canvas,
     player.flipState == 'left');
@@ -499,7 +498,7 @@ export function drawView(fv: FView, state: MainState): void {
         settings: state.settings,
         nonVisibleState: state.nonVisibleState,
         iface: renderIfaceAnims(ams.animator.anims, ams.frame, state),
-        game: renderGameAnims(ams.animator.anims.filter(isGameAnimation), ams.frame, state.game),
+        game: gameStateAtFrame(state.game, ams.animator.anims.filter(isGameAnimation), ams.frame),
         anim: state.anim, // Hmm, it's not 100% clear to me why I need this to be non-null
         effects: [],
         modals: {},

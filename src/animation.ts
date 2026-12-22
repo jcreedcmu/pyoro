@@ -1,12 +1,28 @@
 import { produce } from 'immer';
 import { setWorldFromView } from './main-state-access';
 import { cameraZoomOfWorldFromView, centeredWorldFromView, defaultCameraZoom } from './camera';
-import { vscale } from './core/lib/point';
+import { vlerp, vscale } from './core/lib/point';
 import { compose, translate } from './lib/se2';
 import { IfaceState, MainState } from './state';
 import { getFieldTiles, getWorldFromView, lerpSE2 } from './transforms';
 import { Animation } from './animation-types';
-import { CHANGE_ROOM_FADE_OUT, CHANGE_ROOM_FRAMES, CHANGE_ROOM_HOLD, DEATH_FADE_OUT, DEATH_FRAMES, DEATH_HOLD, duration } from './core/game-animation';
+import { GameAnimation } from './core/animation-types';
+import { applyGameAnimation } from './core/game-animation';
+import { setMobileById } from './core/game-state-access';
+import { GameState, getMobileById, getOverlay } from './core/game-state';
+import { putTileInDynamicLayer } from './core/layer';
+
+const MOVE_FRAMES = 4;
+
+const DEATH_FADE_OUT = 2;
+const DEATH_HOLD = 0;
+const DEATH_FADE_IN = 2;
+const DEATH_FRAMES = DEATH_FADE_OUT + DEATH_HOLD + DEATH_FADE_IN;
+
+const CHANGE_ROOM_FADE_OUT = 2;
+const CHANGE_ROOM_HOLD = 0;
+const CHANGE_ROOM_FADE_IN = 2;
+const CHANGE_ROOM_FRAMES = CHANGE_ROOM_FADE_OUT + CHANGE_ROOM_HOLD + CHANGE_ROOM_FADE_IN;
 
 /** A convenience type for two perspectives on time during an animation. */
 export type Time = {
@@ -98,8 +114,108 @@ export function applyIfaceAnimation(a: Animation, state: MainState, frc: number 
 /** Duration in frames of any animation the UI presents. */
 export function uiDuration(a: Animation): number {
   switch (a.t) {
-    case 'ViewPortAnimation': return 4;
-    case 'RecenterAnimation': return 4;
-    default: return duration(a);
+    case 'ViewPortAnimation': return MOVE_FRAMES;
+    case 'RecenterAnimation': return MOVE_FRAMES;
+    case 'PlayerAnimation': return MOVE_FRAMES;
+    case 'MeltAnimation': return 2;
+    case 'ResetAnimation': return DEATH_FRAMES;
+    case 'SavePointChangeAnimation': return 2;
+    case 'ItemGetAnimation': return 2;
+    case 'SpendCoinAnimation': return 1;
+    case 'ButtonToggleAnimation': return 1;
+    case 'BusButtonToggleAnimation': return 1;
+    case 'ChangeLevelAnimation': return CHANGE_ROOM_FRAMES;
+    case 'EntityAnimation': return MOVE_FRAMES;
+    case 'EntityDeathAnimation': return MOVE_FRAMES;
+    case 'EarlyGenericMoveAnimation': return 1;
+    case 'LateGenericMoveAnimation': return 1;
   }
+}
+
+/**
+ * The frame from which an animation's effect on the game state is
+ * drawn. Before it, {@link showInProgress} decides what is drawn.
+ *
+ * Where an animation reads game state that an earlier animation in
+ * the list writes, its switch frame must not be earlier than that
+ * animation's. `LateGenericMoveAnimation` reads the player's new
+ * position, so it switches with `PlayerAnimation`.
+ */
+function switchFrame(a: GameAnimation): number {
+  switch (a.t) {
+    case 'PlayerAnimation': return MOVE_FRAMES;
+    case 'MeltAnimation': return uiDuration(a);
+    case 'ResetAnimation': return DEATH_FADE_OUT;
+    case 'SavePointChangeAnimation': return uiDuration(a);
+    case 'ItemGetAnimation': return 0;
+    case 'SpendCoinAnimation': return 0;
+    case 'ButtonToggleAnimation': return 0;
+    case 'BusButtonToggleAnimation': return 0;
+    case 'ChangeLevelAnimation': return CHANGE_ROOM_FADE_OUT;
+    case 'EntityAnimation': return MOVE_FRAMES;
+    case 'EntityDeathAnimation': return 0.75 * MOVE_FRAMES;
+    case 'EarlyGenericMoveAnimation': return 0;
+    case 'LateGenericMoveAnimation': return MOVE_FRAMES;
+  }
+}
+
+/**
+ * What to draw for an animation before its switch frame.
+ * @param a The animation
+ * @param state The game state drawn so far for this frame
+ * @param prev The game state before the move
+ * @param t The fraction of the animation's duration that has elapsed
+ */
+function showInProgress(a: GameAnimation, state: GameState, prev: GameState, t: number): GameState {
+  switch (a.t) {
+    case 'PlayerAnimation':
+      return produce(state, s => {
+        s.player.pos = vlerp(state.player.pos, a.pos, t);
+        s.player.animState = a.animState;
+        s.player.flipState = a.flipState;
+        s.player.impetus = a.impetus;
+        s.player.dead = state.player.dead || (a.dead && t >= 0.75);
+      });
+    case 'MeltAnimation':
+      return produce(state, s => {
+        putTileInDynamicLayer(getOverlay(s), a.pos, { t: 'broken_box' });
+      });
+    case 'EntityAnimation': {
+      const old = getMobileById(prev, a.id);
+      if (old == undefined)
+        return state;
+      return setMobileById(state, a.id, produce(old, e => {
+        e.pos = vlerp(old.pos, a.newEntity.pos, t);
+        if (t >= 0.75)
+          e.impetus = a.newEntity.impetus;
+      }));
+    }
+    case 'EntityDeathAnimation': {
+      const old = getMobileById(prev, a.id);
+      if (old == undefined)
+        return state;
+      return setMobileById(state, a.id, produce(old, e => {
+        e.dead = true;
+      }));
+    }
+    default:
+      return state;
+  }
+}
+
+/**
+ * The game state to draw at a frame of a move's animations. Positions
+ * in it may be fractional.
+ * @param prev The game state before the move
+ * @param anims The move's game animations
+ * @param frame The number of frames since the animations started
+ */
+export function gameStateAtFrame(prev: GameState, anims: GameAnimation[], frame: number): GameState {
+  let s = prev;
+  for (const a of anims) {
+    s = frame >= switchFrame(a)
+      ? applyGameAnimation(a, s)
+      : showInProgress(a, s, prev, frame / uiDuration(a));
+  }
+  return s;
 }

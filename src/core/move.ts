@@ -213,9 +213,9 @@ function animatePhysicsMove(state: GameState, move: MotiveMove): GameAnimation[]
       motive,
       support: isSupportedInStateExcluding(stateForEntities, entity.pos, { t: 'mobileId', id: entity.id }, entityWeight(entity.etp)) ? getRelSupport({ x: 0, y: 1 }) : undefined,
     }, { t: 'mobileId', id: entity.id });
-    anims.push({ t: 'EntityAnimation', id: entity.id, oldEntity: entity, newEntity: tout.entity });
+    anims.push({ t: 'EntityAnimation', id: entity.id, newEntity: tout.entity });
     if (tout.posture == 'dead')
-      anims.push({ t: 'EntityDeathAnimation', id: entity.id, oldEntity: entity });
+      anims.push({ t: 'EntityDeathAnimation', id: entity.id });
   });
 
   // XXX should entity motion cause forced blocks? This seems a little

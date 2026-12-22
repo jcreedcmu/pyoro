@@ -110,7 +110,7 @@ function resolveAllAnimations(s: MainState, anims: Animation[]): MainState {
     settings: s.settings,
     nonVisibleState: s.nonVisibleState,
     iface: renderIfaceAnims(anims, 'complete', s),
-    game: renderGameAnims(anims.filter(isGameAnimation), 'complete', s.game),
+    game: renderGameAnims(anims.filter(isGameAnimation), s.game),
     anim: null,
     effects: [],
     modals: s.modals,

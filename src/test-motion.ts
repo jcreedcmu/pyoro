@@ -46,7 +46,7 @@ export function motionTestLength(test: MotionTest): number {
 }
 
 export function executeMove(s: GameState, move: Move): GameState {
-  return renderGameAnims(animateMove(s, move).filter(isGameAnimation), 'complete', s);
+  return renderGameAnims(animateMove(s, move).filter(isGameAnimation), s);
 }
 
 function motionTestAssertion(state: GameState, assertion: MotionTestAssertion): boolean {

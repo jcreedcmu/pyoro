@@ -1,4 +1,4 @@
-import { EntityState, MobileId } from './entity';
+import { MobileId } from './entity';
 import { Point } from './lib/point';
 import { PhysicsEntityState } from './physics';
 import { Bus, Facing, Item, PlayerSprite } from './types';
@@ -28,13 +28,11 @@ export type GameAnimation =
   | {
     t: 'EntityAnimation',
     id: MobileId,
-    oldEntity: EntityState,
     newEntity: PhysicsEntityState,
   }
   | {
     t: 'EntityDeathAnimation',
     id: MobileId,
-    oldEntity: EntityState,
   }
   | { t: 'EarlyGenericMoveAnimation' } // this runs on every move
   | { t: 'LateGenericMoveAnimation' } // this runs on every move
